@@ -13,7 +13,8 @@ import {
   ChevronRight,
   Home,
   Headphones,
-  HelpCircle
+  HelpCircle,
+  Star
 } from 'lucide-react';
 import { COMPANY, LOGO_ALT, LOGO_WEB, LOGO_WEB_HEIGHT, LOGO_WEB_WIDTH } from '../config/brand';
 import { useCompanyContact } from '../utils/useCompanyContact';
@@ -166,6 +167,13 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
             <button
               type="button"
+              className={`ngf-nav-link ${activePage === 'reviews' ? 'active' : ''}`}
+              onClick={() => handleNav('reviews')}
+            >
+              Reviews
+            </button>
+            <button
+              type="button"
               className={`ngf-nav-link ${activePage === 'help' ? 'active' : ''}`}
               onClick={() => handleNav('help')}
             >
@@ -314,6 +322,16 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   <Shield size={18} className="link-icon" />
                   <span>About</span>
+                  <ChevronRight size={14} className="link-chevron" />
+                </button>
+
+                <button
+                  type="button"
+                  className={`drawer-link ${activePage === 'reviews' ? 'active' : ''}`}
+                  onClick={() => handleNav('reviews')}
+                >
+                  <Star size={18} className="link-icon" />
+                  <span>Reviews</span>
                   <ChevronRight size={14} className="link-chevron" />
                 </button>
 

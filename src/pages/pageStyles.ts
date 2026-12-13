@@ -23,3 +23,4 @@ import './LegalPage.css';
 import '../components/FacilityNetworkMap.css';
 import './LocationsPage.css';
 import './NotFoundPage.css';
+import './ReviewsPage.css';

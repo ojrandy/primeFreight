@@ -35,9 +35,10 @@ const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ defa
 const HelpPage = lazy(() => import('./pages/HelpPage').then((m) => ({ default: m.HelpPage })));
 const LegalPage = lazy(() => import('./pages/LegalPage').then((m) => ({ default: m.LegalPage })));
 const LocationsPage = lazy(() => import('./pages/LocationsPage').then((m) => ({ default: m.LocationsPage })));
+const ReviewsPage = lazy(() => import('./pages/ReviewsPage').then((m) => ({ default: m.ReviewsPage })));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 
-const KNOWN_PAGES = ['home', 'track', 'services', 'quote', 'ship', 'about', 'help', 'contact', 'legal', 'locations', 'admin'];
+const KNOWN_PAGES = ['home', 'track', 'services', 'quote', 'ship', 'about', 'help', 'contact', 'legal', 'locations', 'reviews', 'admin'];
 
 // Admin lives at ADMIN_PATH (/admin/, src/config/brand.ts) on the same host, app and API
 // as the public site. An exact path match (trailing slash and case ignored), so look-alikes such
@@ -92,6 +93,7 @@ const PAGE_META: Record<string, PageMeta> = {
   help: { title: `Help Centre | ${COMPANY}`, description: 'Answers on tracking, booking, customs, documents and deliveries.' },
   contact: { title: `Contact Us | ${COMPANY}`, description: `Talk to a ${COMPANY_SHORT} coordinator, any time zone, any day.` },
   legal: { title: `Policies | ${COMPANY}`, description: 'Privacy, terms of service, shipping terms and accessibility.' },
+  reviews: { title: `Customer Reviews | ${COMPANY}`, description: `Read what customers say about shipping with ${COMPANY}, and share your own experience. Our team checks every review before it appears.` },
 };
 
 function setPageMeta({ title, description }: PageMeta) {
@@ -145,6 +147,9 @@ function MainAppContent() {
   // `n` bumps on every request so repeating the same footer link re-opens that tier.
   const [serviceTier, setServiceTier] = useState<{ id: string; n: number }>({ id: '', n: 0 });
   const [contactGateway, setContactGateway] = useState<string>('');
+  // #/reviews shows the list, #/reviews/write the form (CONTENT §14).
+  const [reviewsView, setReviewsView] = useState<'list' | 'write'>(() =>
+    typeof window !== 'undefined' && window.location.hash.startsWith('#/reviews/write') ? 'write' : 'list');
   const [adminAuthChecked, setAdminAuthChecked] = useState(false);
   const [isAdminAuthed, setIsAdminAuthed] = useState(false);
   const [isTrackSearching, setIsTrackSearching] = useState(false);
@@ -258,6 +263,7 @@ function MainAppContent() {
             setServiceTier(prev => (prev.id === (sub || '') ? prev : { id: sub || '', n: prev.n + 1 }));
           }
           if (page === 'legal' && sub) setLegalSection(sub);
+          if (page === 'reviews') setReviewsView(sub === 'write' ? 'write' : 'list');
           setCurrentPage(page);
         } else if (page === 'track-result') {
           // If navigated directly to track-result without an active shipment, redirect to track search
@@ -287,6 +293,9 @@ function MainAppContent() {
     if (page === 'legal' && param) {
       setLegalSection(param);
     }
+    if (page === 'reviews') {
+      setReviewsView(param === 'write' ? 'write' : 'list');
+    }
     if (page === 'contact') {
       // Gateway code from "Contact this gateway"; plain Contact links clear it.
       setContactGateway(param || '');
@@ -303,7 +312,7 @@ function MainAppContent() {
       window.location.hash = `/track/${param}`;
     } else if (page === 'quote-result' && param) {
       window.location.hash = `/quote/${param}`;
-    } else if ((page === 'services' || page === 'legal') && param) {
+    } else if ((page === 'services' || page === 'legal' || page === 'reviews') && param) {
       window.location.hash = `/${page}/${param}`;
     } else if (page === 'home') {
       window.location.hash = '';
@@ -512,6 +521,10 @@ function MainAppContent() {
 
         {currentPage === 'locations' && (
           <LocationsPage onNavigate={handleNavigate} />
+        )}
+
+        {currentPage === 'reviews' && (
+          <ReviewsPage view={reviewsView} onNavigate={handleNavigate} />
         )}
 
         {currentPage === 'not-found' && (

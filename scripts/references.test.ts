@@ -3,8 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateReference, referenceFor, REFERENCE_PATTERN } from '../src/shared/references.ts';
 
-test('generateReference: GS-SL/TKT/INV + 6 digits', () => {
-  for (const [kind, prefix] of [['seal', 'GS-SL-'], ['ticket', 'GS-TKT-'], ['invoice', 'GS-INV-']] as const) {
+test('generateReference: GS-SL/TKT/INV/REV + 6 digits', () => {
+  for (const [kind, prefix] of [['seal', 'GS-SL-'], ['ticket', 'GS-TKT-'], ['invoice', 'GS-INV-'], ['review', 'GS-REV-']] as const) {
     for (let i = 0; i < 500; i++) {
       const ref = generateReference(kind);
       assert.ok(ref.startsWith(prefix), ref);

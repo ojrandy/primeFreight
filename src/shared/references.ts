@@ -1,17 +1,18 @@
 // Non-tracking reference numbers (BRAND_GUIDE §7): a prefix plus 6 digits, e.g. GS-SL-892401.
 // They aren't tracking IDs, so they're not bound by the 8-character rule. Shared by the browser
-// and the server.
+// and the server. GS-REV- marks a customer review (CONTENT §14).
 import { REFERENCE_PREFIX } from '../config/brand.js';
 
 export const REFERENCE_PREFIXES = {
   seal: `${REFERENCE_PREFIX}-SL-`,
   ticket: `${REFERENCE_PREFIX}-TKT-`,
   invoice: `${REFERENCE_PREFIX}-INV-`,
+  review: `${REFERENCE_PREFIX}-REV-`,
 } as const;
 
 export type ReferenceKind = keyof typeof REFERENCE_PREFIXES;
 
-export const REFERENCE_PATTERN = new RegExp(`^${REFERENCE_PREFIX}-(SL|TKT|INV)-\\d{6}$`);
+export const REFERENCE_PATTERN = new RegExp(`^${REFERENCE_PREFIX}-(SL|TKT|INV|REV)-\\d{6}$`);
 
 // 6 random digits (leading zeros allowed, as in GS-INV-004091). Rejection sampling keeps
 // every value equally likely.

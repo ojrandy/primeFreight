@@ -147,6 +147,17 @@ Same setup (production build, compression on, Lighthouse 12.8.2). Main JS **707 
 
 ---
 
+## Phase R — Customer reviews (owner request 2026-12-13; CONTENT §14)
+Anyone can submit a review on `#/reviews/write`; nothing is public until an administrator publishes it in the console.
+- [x] R.1 Copy: CONTENT §14 (page, form, admin, sample list); `GS-REV-######` in BRAND_GUIDE §7 and `src/shared/references.ts`.
+- [x] R.2 Data + API: `reviews` table (`server/db.ts`, new table only); `server/routes/reviews.ts` at `/api/reviews` (public GET published + POST with `reviewLimiter` 5/hour and a honeypot; admin GET/PATCH/DELETE under `/admin`). Shared rules in `src/shared/reviews.ts`; tests `scripts/reviews.test.ts`.
+- [x] R.3 Public page `#/reviews` + `#/reviews/write` (`ReviewsPage.tsx/.css`): score from 3 reviews, rating breakdown filter, sort, cards, company replies, "How reviews work", form with consent. Header, drawer and footer links.
+- [x] R.4 Admin console: Reviews view (`ReviewsView.tsx/.css`), sidebar badge for pending reviews; publish, reject with reason, hide, verify, reply, delete.
+- [x] R.5 Design mockup: five invented sample reviews in `src/data/reviewSamples.ts`, loaded only in development and only while no real review is published; tagged SAMPLE. Verified absent from `dist/`.
+- [ ] R.6 Owner approval of the page design and CONTENT §14 copy (#62).
+- [ ] R.7 **Before launch: delete `src/data/reviewSamples.ts`** and the dev-only loader in `ReviewsPage.tsx` (search `reviewSamples`) (#62).
+- [ ] R.8 Privacy policy: add review data (name, email, country, optional tracking ID; shown as first name + initial) to "What we collect", with lawyer review (#63, #11).
+
 ## Blocked / Needs owner
 
 - **Rebrand to Global Swift Courier:** confirm the `GS` ID prefix (derived from the name, not supplied).
@@ -197,11 +208,14 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 | 57 | The Document Center preview closes on a backdrop click but not with Escape. The ETA engine gives an Express Tokyo → São Paulo shipment next-day delivery: confirm the transit rules. | 3.12 |
 | 59 | **Code clean-up after launch (owner to decide):** (a) the unused `ADMIN_PROXY_TARGET` proxy mode in `server/index.ts`, `server/db.ts` and `server/seo.ts` (DEPLOYMENT §4: leave it unset); (b) remove `/api/diag/storage` once persistence is confirmed on Hostinger; (c) `QuoteRequestsView.tsx` still gives quote ID `QR-2026-00124` a "SAMPLE" row style (styling only, no data). | 7, after launch |
 | 60 | **Logo source is a raster.** The artwork is transparent, but its tagline line is about 2 px tall at header size and the 16 px favicon is busy. A vector original would give a crisper favicon. | L.2 |
+| 62 | **Reviews (Phase R):** approve the page design and CONTENT §14 copy, then delete the sample reviews (`src/data/reviewSamples.ts`, R.7). They are invented, appear only in `npm run dev`, and are not in the production build, but must be removed before the site goes live. | R.6, R.7 |
+| 63 | **Privacy policy for reviews:** the form collects name, email, country and an optional tracking ID. Add this to the privacy policy (CONTENT §13, `legalDocs.ts`) as part of the lawyer review (#11). | R.8 |
 | 61 | **Locations map markers fail Lighthouse "target size"** at the world view: neighbouring gateway markers (e.g. London/Rotterdam/Frankfurt) overlap, so each visible tap area is under 24×24 px. The gateway cards below the map offer the same action. Fix needs a design choice (bigger initial zoom, clustering, or larger markers). | 5.8 |
 
 ## Decisions log
 | Date | Decision |
 |---|---|
+| 2026-12-13 | **Customer reviews (owner):** anyone may submit; an administrator must publish before a review is public; no automatic emails. Reviews are never edited; rejection only for the listed content reasons, never for the rating (consumer-protection rules on review suppression). Public name is first name + last initial. Overall score shown from 3 published reviews. No review star markup (JSON-LD): search engines don't show self-hosted business reviews. Sample reviews exist only as a dev-only design mockup. `src/vite-env.d.ts` added (standard Vite types) for `import.meta.env.DEV`. |
 | 2026-11-03 | **Global Swift Courier launch (owner):** new name, legal name, domain, email, logo, `GS` prefix and admin address; tagline "GSC" (site metadata, footer, admin); the Home headline stays "Fast • Safe • Reliable"; palette, fonts, layout, photos and features unchanged. |
 | 2026-11-03 | **Admin console is at `/admin/` (owner's choice):** `https://globalswiftcourier.com/admin/` on the same host and app. `isAdminPath()` matches the path exactly; `/admin` gets a 301; `#/admin` works only on localhost. The server serves `index.html` there with `X-Robots-Tag: noindex, nofollow`; robots.txt does **not** list the path. It is a commonly probed address, so it relies on a strong password and the login rate limit. |
 | 2026-11-03 | Unknown paths (incl. `/admins`, `/admin/x`, `/admin-x`) get status 404 and the "Page not found" page (CONTENT §1.1a). |
@@ -233,6 +247,7 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 ## Change log
 | Date | Task | Note |
 |---|---|---|
+| 2026-12-13 | R.1–R.5 Customer reviews | New Reviews page, form, API, `reviews` table and admin Reviews view; header nav spacing tightened ≤1280 px for the eighth link. Build 0 TS errors, `npm test` 67/67. Production-mode run on a scratch DB: submit/validation/honeypot/rate limit, admin 401 without session, reject needs a reason, publish/hide/republish keeps first date, reply/remove, delete, filters, sort, pagination, no private fields in the public JSON; Messages, track, settings, `/admin/` unchanged. Headless Chrome 1440/768/375: list, form, errors, submit, filter, admin flow; no console errors or overflow. |
 | 2026-11-04 | Rebrand | Name, logo, tagline, domain, email, ID prefixes and default DB file changed to Global Swift Courier. `GLOBE`, `PARCEL`, `MARK` and `ORBIT` re-measured for the new artwork. No feature, layout or palette changes. |
 | 2026-11-04 | Owner decisions | Email and Home headline confirmed. This site's own Smartsupp key set (`SMARTSUPP_KEY`). New repo: github.com/webspectron/globalswift. |
 | 2026-11-03 | Owner decisions | Legal name set. Tagline → "GSC" (`TAGLINE`, OG/Twitter titles, JSON-LD, docs). Email confirmed by owner; `GS` prefix derived from the name, awaiting confirmation. Live chat off, then back on the same day with this site's own Smartsupp key; privacy policy names it (`legalDocs.ts`, CONTENT §13). |

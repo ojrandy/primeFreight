@@ -47,8 +47,8 @@ const FOOTER_COLUMNS: { title: string; links: FooterLinkDef[] }[] = [
     title: 'Company',
     links: [
       { label: `About ${COMPANY_SHORT}`, page: 'about' },
-      { label: 'Our Services', page: 'services' },
       { label: 'Global Network', page: 'locations' },
+      { label: 'Customer Reviews', page: 'reviews' },
       { label: 'Contact', page: 'contact' },
     ],
   },

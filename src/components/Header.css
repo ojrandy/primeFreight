@@ -521,6 +521,22 @@
 /* ============================================================
    RESPONSIVE DESIGN BREAKPOINTS
    ============================================================ */
+/* Eight nav links (Reviews added, CONTENT §1.2): tighten the spacing on small desktops. */
+@media (max-width: 1280px) {
+  .ngf-nav-links {
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 1140px) {
+  .ngf-nav-links {
+    gap: 0.875rem;
+  }
+  .ngf-nav-link {
+    font-size: 0.875rem;
+  }
+}
+
 @media (max-width: 1024px) {
   .ngf-nav-links, .ngf-header-actions {
     display: none;

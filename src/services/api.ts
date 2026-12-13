@@ -2,6 +2,7 @@ import { AdminShipmentImage, Shipment, ShipmentStatus, TrackingEvent } from '../
 import { QuoteRequest, QuoteRequestPricing, QuoteRequestStatus, AdminSettings, AdminDocument, DocumentStatus, ContactMessage, ContactMessageStatus } from '../types/admin';
 import type { ShipmentPayment } from '../shared/paymentRequest';
 import type { AdminPaymentProof, ProofStatus } from '../shared/paymentProof';
+import type { AdminReview, PublicReviewPage, ReviewSort, ReviewStatus, ReviewSubmission } from '../shared/reviews';
 
 /** Body for PUT /api/shipments/:id/payment (validated by validatePaymentRequest on the server). */
 export interface PaymentRequestBody {
@@ -520,6 +521,49 @@ export const api = {
       body: JSON.stringify({ status })
     });
     return handleResponse<ContactMessage>(res);
+  },
+
+  // Customer reviews (CONTENT §14): public page + form, admin moderation
+  async getPublicReviews(params: { page?: number; pageSize?: number; rating?: number | null; sort?: ReviewSort } = {}): Promise<PublicReviewPage> {
+    const q = new URLSearchParams();
+    if (params.page) q.set('page', String(params.page));
+    if (params.pageSize) q.set('pageSize', String(params.pageSize));
+    if (params.rating) q.set('rating', String(params.rating));
+    if (params.sort) q.set('sort', params.sort);
+    const res = await fetchApi(`${API_BASE}/reviews?${q.toString()}`);
+    return handleResponse<PublicReviewPage>(res);
+  },
+
+  async submitReview(review: ReviewSubmission): Promise<{ id: string }> {
+    const res = await fetchApi(`${API_BASE}/reviews`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(review)
+    });
+    return handleResponse<{ id: string }>(res);
+  },
+
+  async getAdminReviews(): Promise<AdminReview[]> {
+    const res = await fetchApi(`${API_BASE}/reviews/admin`, { credentials: 'include' });
+    return handleResponse<AdminReview[]>(res);
+  },
+
+  async updateReview(id: string, changes: { status?: ReviewStatus; rejectionReason?: string; verified?: boolean; reply?: string | null }): Promise<AdminReview> {
+    const res = await fetchApi(`${API_BASE}/reviews/admin/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify(changes)
+    });
+    return handleResponse<AdminReview>(res);
+  },
+
+  async deleteReview(id: string): Promise<void> {
+    const res = await fetchApi(`${API_BASE}/reviews/admin/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      credentials: 'include'
+    });
+    await handleResponse<{ id: string }>(res);
   },
 
   // Dashboard Stats

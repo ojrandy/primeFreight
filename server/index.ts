@@ -21,6 +21,7 @@ import { paymentsRouter } from './routes/paymentProofs.js';
 import { statsRouter } from './routes/stats.js';
 import { authRouter } from './routes/auth.js';
 import { messagesRouter } from './routes/messages.js';
+import { reviewsRouter } from './routes/reviews.js';
 import { mediaRouter } from './routes/media.js';
 import { seoRouter } from './seo.js';
 import { ADMIN_PATH, COMPANY } from '../src/config/brand.js';
@@ -209,6 +210,8 @@ if (ADMIN_PROXY_TARGET) {
   app.use('/api/track', trackRouter);
   // Contact form: POST is public (rate-limited); list and status changes are gated per-route.
   app.use('/api/messages', messagesRouter);
+  // Customer reviews: GET (published only) and POST (rate-limited) are public; /admin routes are gated per-route.
+  app.use('/api/reviews', reviewsRouter);
   // Public package images (/media/<id>.<ext>); outside /api so they can be cached.
   app.use(mediaRouter);
   app.use('/api/stats', requireAdminAuth, statsRouter);

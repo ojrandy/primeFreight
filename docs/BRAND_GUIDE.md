@@ -143,6 +143,7 @@ Input:     trim, uppercase, strip spaces and dashes before validating ("gs 7k2-m
 | Security seal | `GS-SL-######` | GS-SL-892401 |
 | Support / contact ticket | `GS-TKT-######` | GS-TKT-418230 |
 | Invoice | `GS-INV-######` | GS-INV-004091 |
+| Customer review | `GS-REV-######` | GS-REV-305718 |
 | Tracking ID not yet assigned | `GS······` placeholder | shown until the server returns the ID |
 | Quote | `QR-2026-#####` | server-issued; format still open (tracker Blocked #35) |
 

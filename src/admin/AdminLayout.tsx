@@ -17,7 +17,8 @@ import {
   ArrowUpRight,
   LogOut,
   Inbox,
-  Wallet
+  Wallet,
+  Star
 } from 'lucide-react';
 import { useAdminData } from '../context/AdminDataContext';
 import { api } from '../services/api';
@@ -31,6 +32,7 @@ export type AdminViewType =
   | 'tracking-events'
   | 'quote-requests'
   | 'messages'
+  | 'reviews'
   | 'payments'
   | 'document-center'
   | 'settings';
@@ -44,6 +46,8 @@ interface AdminLayoutProps {
   newMessagesCount?: number;
   /** Proofs of payment waiting for review (update G.1). */
   newProofsCount?: number;
+  /** Customer reviews waiting for approval (CONTENT §14.6). */
+  pendingReviewsCount?: number;
   children: React.ReactNode;
 }
 
@@ -78,6 +82,11 @@ const VIEW_METADATA: Record<AdminViewType, { title: string; category: string; de
     category: 'Commercial Tariffs',
     description: 'Messages sent from the Contact page.'
   },
+  'reviews': {
+    title: 'Reviews',
+    category: 'Commercial Tariffs',
+    description: 'Approve customer reviews before they appear on the public site.'
+  },
   'payments': {
     title: 'Payments',
     category: 'Commercial Tariffs',
@@ -103,6 +112,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
   onSearchChange,
   newMessagesCount = 0,
   newProofsCount = 0,
+  pendingReviewsCount = 0,
   children
 }) => {
   const { notifications, markNotificationRead, quoteRequests, shipments } = useAdminData();
@@ -236,6 +246,20 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
               <span className="nav-title">Messages</span>
               {newMessagesCount > 0 && (
                 <span className="nav-badge-amber font-mono">{newMessagesCount} NEW</span>
+              )}
+            </button>
+
+            {/* Reviews: customer reviews waiting for approval (CONTENT §14.6) */}
+            <button
+              className={`admin-nav-btn ${currentView === 'reviews' ? 'active' : ''}`}
+              onClick={() => { onSelectView('reviews'); setMobileSidebarOpen(false); }}
+            >
+              <div className="nav-btn-icon-wrap">
+                <Star size={18} />
+              </div>
+              <span className="nav-title">Reviews</span>
+              {pendingReviewsCount > 0 && (
+                <span className="nav-badge-amber font-mono" aria-label={`${pendingReviewsCount} to approve`}>{pendingReviewsCount} NEW</span>
               )}
             </button>
 

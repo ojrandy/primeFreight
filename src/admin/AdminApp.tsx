@@ -9,8 +9,10 @@ import { DocumentCenterView } from './pages/DocumentCenterView';
 import { SettingsView } from './pages/SettingsView';
 import { MessagesView } from './pages/MessagesView';
 import { PaymentsView } from './pages/PaymentsView';
+import { ReviewsView } from './pages/ReviewsView';
 import { api } from '../services/api';
 import type { ContactMessage } from '../types/admin';
+import type { AdminReview } from '../shared/reviews';
 import { ShipmentControlModal } from './components/ShipmentControlModal';
 import { ErrorBoundary } from '../components/ErrorBoundary';
 import { Shipment } from '../types/shipment';
@@ -63,6 +65,18 @@ export const AdminApp: React.FC<AdminAppProps> = ({ onNavigatePublic, onViewPubl
     const timer = window.setInterval(refresh, 60_000);
     return () => window.clearInterval(timer);
   }, [handleMessagesChanged]);
+
+  // Sidebar badge for customer reviews waiting for approval (CONTENT §14.6), refreshed every minute.
+  const [pendingReviewsCount, setPendingReviewsCount] = useState(0);
+  const handleReviewsChanged = useCallback((reviews: AdminReview[]) => {
+    setPendingReviewsCount(reviews.filter((r) => r.status === 'PENDING').length);
+  }, []);
+  useEffect(() => {
+    const refresh = () => api.getAdminReviews().then(handleReviewsChanged).catch(() => {});
+    refresh();
+    const timer = window.setInterval(refresh, 60_000);
+    return () => window.clearInterval(timer);
+  }, [handleReviewsChanged]);
 
   // Badge for proofs of payment waiting for review (update G.1): read from the stats call every
   // 30 s while the tab is visible, and again as soon as the console is shown or focused.
@@ -206,6 +220,7 @@ export const AdminApp: React.FC<AdminAppProps> = ({ onNavigatePublic, onViewPubl
       onSearchChange={setGlobalSearch}
       newMessagesCount={newMessagesCount}
       newProofsCount={newProofsCount}
+      pendingReviewsCount={pendingReviewsCount}
     >
       {/* Toast Alert */}
       {toastMessage && (
@@ -272,6 +287,10 @@ export const AdminApp: React.FC<AdminAppProps> = ({ onNavigatePublic, onViewPubl
         )}
 
         {/* PAYMENTS: proofs of payment (update F.5) */}
+        {currentView === 'reviews' && (
+          <ReviewsView searchQuery={globalSearch} onReviewsChanged={handleReviewsChanged} />
+        )}
+
         {currentView === 'payments' && (
           <PaymentsView searchQuery={globalSearch} onOpenShipmentDetail={handleOpenShipmentDetail} onProofsChanged={refreshProofsCount} />
         )}

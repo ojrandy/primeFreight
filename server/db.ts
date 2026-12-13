@@ -298,6 +298,37 @@ export function initDatabase() {
     CREATE INDEX IF NOT EXISTS idx_payment_proofs_status ON payment_proofs (status, created_at);
   `);
 
+  // 11. Customer reviews (CONTENT.md §14, src/shared/reviews.ts). Anyone can submit one from the
+  // Reviews page; it stays PENDING until an administrator publishes it. The reviewer's words are
+  // never edited. email, name and tracking_number are private: the public API sends only
+  // display_name ("Amara O."), country, service and dates. consent_at records when the reviewer
+  // agreed to publication.
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS reviews (
+      id TEXT PRIMARY KEY,
+      status TEXT NOT NULL DEFAULT 'PENDING',
+      rating INTEGER NOT NULL,
+      title TEXT NOT NULL,
+      body TEXT NOT NULL,
+      name TEXT NOT NULL,
+      display_name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      country_code TEXT NOT NULL,
+      service TEXT,
+      experience_date TEXT,
+      tracking_number TEXT,
+      verified INTEGER NOT NULL DEFAULT 0,
+      rejection_reason TEXT,
+      reply_body TEXT,
+      reply_at_ts INTEGER,
+      consent_at_ts INTEGER NOT NULL,
+      created_at_ts INTEGER NOT NULL,
+      reviewed_at_ts INTEGER,
+      published_at_ts INTEGER
+    );
+    CREATE INDEX IF NOT EXISTS idx_reviews_status ON reviews (status, published_at_ts);
+  `);
+
   // Safe dynamic migrations for existing databases. Must run after every CREATE TABLE above
   // (shipments through settings) — these ALTER statements target quote_requests, documents
   // and tracking_events too, and running them any earlier throws "no such table" on a

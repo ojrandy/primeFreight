@@ -17,5 +17,6 @@ import './pages/TrackingEventsView.css';
 import './pages/DocumentCenterView.css';
 import './pages/SettingsView.css';
 import './pages/MessagesView.css';
+import './pages/ReviewsView.css';
 import './components/ShipmentControlModal.css';
 import './AdminLogin.css';

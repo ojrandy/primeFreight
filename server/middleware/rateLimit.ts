@@ -14,6 +14,16 @@ export const publicWriteLimiter = rateLimit({
   message: { success: false, error: 'Too many requests. Please try again in a few minutes.' }
 });
 
+// Review submissions from the Reviews page (CONTENT.md §14.5). A real customer writes one review,
+// so the ceiling is low; every review is moderated anyway, this only keeps the queue free of floods.
+export const reviewLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, code: 'RATE_LIMITED', error: 'Too many reviews from this connection. Please try again later.' }
+});
+
 // Proof-of-payment uploads from the track page (docs/update.md F.2). Each one carries an image
 // and moves a payment into review, so the ceiling is much lower than publicWriteLimiter.
 // The message is the one the customer sees (CONTENT.md §6.8).

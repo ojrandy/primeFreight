@@ -59,7 +59,7 @@ Shown for any address the site doesn't have (the server answers with status 404)
 - **Help line:** `Need help?` → `Contact us`
 
 ### 1.2 Header
-- Nav: **Track** · **Ship** · **Services** · **Network** (→ Locations) · **About** · **Help** · **Contact**
+- Nav: **Track** · **Ship** · **Services** · **Network** (→ Locations) · **About** · **Reviews** (§14, added 2026-12-13) · **Help** · **Contact**
 - Primary button: **Get a Quote**
 - Utility bar (desktop only): `24/7 Global Support · {{EMAIL}}` and, if set, `{{PHONE}}`
 - Mobile drawer footer: `Need help? {{EMAIL}}`
@@ -76,7 +76,7 @@ Shown for any address the site doesn't have (the server answers with status 404)
 
 **Columns**
 - *Services:* Priority Express · Freight & Linehaul · Vehicle Shipping · Secure Vault · Get a Quote
-- *Company:* About Global Swift Courier · Global Network · Contact · Careers (hide until live)
+- *Company:* About Global Swift Courier · Global Network · Customer Reviews (§14) · Contact · Careers (hide until live)
 - *Support:* Track a Shipment · Help Centre · Book a Shipment · Report an Issue
 - *Legal:* Privacy Policy · Terms of Service · Shipping Terms · Cookie Policy · Accessibility
 
@@ -691,3 +691,84 @@ The text below is rendered from `src/data/legalDocs.ts`; change both together. P
    If something on this website is hard to use, email {{EMAIL}}. Tell us the page and what happened, and we will help you get what you need another way while we fix it.
 
 Still **[confirm]** (shown as written): the dimensional-weight divisor 5000 (Shipping Terms 4) and the 7-day claims window (Shipping Terms 9, same as Help §8.2).
+
+---
+
+## 14. Customer reviews (`#/reviews`, added 2026-12-13, **owner to confirm**)
+
+Anyone can submit a review; **nothing appears on the site until an administrator publishes it** (owner decision
+2026-12-13). Moderation is by content, never by star rating (see "How reviews work" below). No structured-data
+star markup: search engines don't show stars for reviews a business hosts about itself.
+
+### 14.1 Page meta and navigation
+- `<title>`: `Customer Reviews | {{COMPANY}}`
+- Meta description: `Read what customers say about shipping with {{COMPANY}}, and share your own experience. Our team checks every review before it appears.`
+- Header and mobile drawer: `Reviews` (after About). Footer *Company* column: `Customer Reviews` (replaces `Our Services`, which repeats the Services column).
+
+### 14.2 Summary band
+- Eyebrow `CUSTOMER REVIEWS` · H1 `{{COMPANY}} reviews`
+- With **3 or more** published reviews: the average to one decimal place (e.g. `4.4`), the stars, the rating word, and `Based on {n} reviews`.
+- With fewer than 3: `Not enough reviews for an overall rating yet` · `We show an overall score once at least three customers have reviewed us.`
+- Call to action: button `Write a review` · `Shipped with us? Tell other customers how it went.`
+- Rating words (stars 1–5): `Very poor` · `Poor` · `Fair` · `Good` · `Excellent`
+
+### 14.3 Sidebar
+- `Rating breakdown`: one bar per star level, `5 stars` … `1 star`, with the percentage. Clicking a bar filters the list; `Clear filter`.
+- **How reviews work**
+  1. `Anyone who has used our services can write a review.`
+  2. `Our team checks every review before it appears. We publish positive and negative reviews alike.`
+  3. `We only turn down reviews that contain personal data, abusive language, advertising or content unrelated to a shipment, and we never edit your words.`
+  4. `"Verified shipment" means our team matched the review to a real {{COMPANY}} shipment.`
+
+### 14.4 Review list
+- Toolbar: `{n} reviews` · sort `Most recent` · `Highest rated` · `Lowest rated` · active filter chip `{n} stars` with a clear (×) button
+- Card: name, country, the stars, the date it was published, the title, the review, `Date of experience: {Month YYYY}`, the service used, badge `Verified shipment` (only when verified)
+- Company reply block: `Reply from {{COMPANY}}` + the reply date
+- Long reviews: `Read more` · `Show less`. Sort label `Sort by`.
+- More: `Show more reviews` · busy `Loading…`
+- No reviews yet: `Be the first to review us` · `Your review helps other shippers choose with confidence.` · `Write a review`
+- No match for a filter: `No {n}-star reviews yet.` · `Clear filter`
+- Error: `We couldn't load reviews just now. Please try again in a moment.` · `Try again`
+
+### 14.5 Write a review (`#/reviews/write`)
+- H1 `Write a review` · lead `Tell us and other customers about your experience. Our team reads every review before it's published.`
+- `Rate your experience` (star picker with the rating words from §14.2)
+- `Give your review a title` · placeholder `Sum up your experience in one line`
+- `Your review` · placeholder `What did you ship, how was the communication, and did it arrive as expected?` · hint `At least 40 characters`
+- Optional fields carry the tag `Optional`. Back link above the H1: `{{COMPANY}} reviews`.
+- `Which service did you use?` (optional) · the four service names (Quote/Ship forms) · `Not sure`
+- `Date of experience` (optional; not in the future)
+- `Tracking ID` (optional) · hint `Helps us confirm your shipment. It's never shown publicly.`
+- `Your name` · hint `We show your first name and the initial of your last name, e.g. "Amara O."`
+- `Email address` · hint `Only our team sees this. We use it only if we need to check your review.`
+- `Country`
+- Consent (required): `I confirm this review is about my own experience, that I haven't been paid or offered anything to write it, and I agree to {{COMPANY}} publishing it with my first name, last initial and country.`
+- `How we handle your data:` link `Privacy Policy`
+- Button `Submit review` · busy `Submitting…`
+- Errors: `Please choose a star rating.` · `Please add a title.` · `Your review needs at least 40 characters.` · `Please enter your name.` · `Please enter a valid email address.` · `Please choose your country.` · `Please confirm the statement above.` · `The date of experience can't be in the future.` · `Tracking IDs are 8 characters and start with {{TRACKING_PREFIX}}, e.g. {{TRACKING_ID_EXAMPLE}}.` · rate limit `Too many reviews from this connection. Please try again later.`
+- Success: `Thank you for your review` · `Your review {reference} is with our team. Once it's approved, it will appear on this page.` · buttons `Back to reviews` · `Track a shipment`
+- Reference: `GS-REV-######` (BRAND_GUIDE §7)
+
+### 14.6 Admin console: Reviews
+- Sidebar `Reviews` (badge `{n} NEW` for pending) · description `Approve customer reviews before they appear on the public site.`
+- Filters `Pending` · `Published` · `Hidden` · `Rejected` · `All`
+- Card details: email, country, tracking ID with `Matches a shipment` / `No matching shipment`, submitted date, reference
+- Actions: `Publish` · `Reject` · `Hide from site` · `Move back to pending` · `Mark as verified` · `Remove verified` · `Reply` · `Save reply` · `Remove reply` · `Delete permanently` (confirm: `Delete this review permanently? This can't be undone.`)
+- Reject reasons: `Personal data` · `Abusive or offensive` · `Spam or advertising` · `Not about our service` · `Duplicate` · `Not a genuine experience`
+- Stats: `Waiting for review` · `Published` · `Public average` · `Hidden / rejected`. Empty states: `No reviews yet` / `Nothing waiting for review` + `New reviews from the public Reviews page will appear here.`; `No reviews match` + `Try another filter or clear the search.` Reply editor label `Reply from {{COMPANY}}`, reject picker `Reason for rejecting` · `Choose a reason…`.
+- Note above the actions: `Reviews are published exactly as written. Reject a review only for the reasons listed, never for its rating.`
+
+### 14.7 Sample reviews: **design mockup only, delete before launch**
+These five are **invented** for the owner to approve the layout. They live in `src/data/reviewSamples.ts`, load **only in
+local development** (`npm run dev`), carry a visible `SAMPLE` tag, and are never written to the database or included
+in the production build. Delete the file when the page is approved (tracker R.7).
+
+| # | Stars | Name · country · service · lane | Title |
+|---|---|---|---|
+| 1 | 5 | Amara O. · Nigeria · Priority Express Courier · Lagos → Toronto | Signed contracts arrived before our deadline |
+| 2 | 5 | Daniel K. · Germany · Vehicle Shipping & Transport · Hamburg → Dubai | Our family car was handled with real care |
+| 3 | 4 | Priya S. · India · Scheduled Freight & Linehaul · Chennai → Rotterdam | Reliable monthly freight, one invoicing slip |
+| 4 | 5 | Sofia M. · Brazil · Secure Vault & High-Value · São Paulo → Zurich | Every hand-off recorded, exactly as promised |
+| 5 | 3 | James T. · United Kingdom · Priority Express Courier · London → Nairobi | Arrived safely, but customs paperwork caught me out |
+
+Full text in `src/data/reviewSamples.ts`. Samples 3 and 5 include a company reply to show that layout.

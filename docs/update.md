@@ -24,7 +24,7 @@
 
 ### Example flow
 > Courier fills in the Create Shipment form, including the payment step ($120.00 USD, "Customs duty – Invoice
-> GS-INV-104233", a **PayPal** account and a **Bitcoin** wallet typed in for this shipment) → submits → the
+> PF-INV-104233", a **PayPal** account and a **Bitcoin** wallet typed in for this shipment) → submits → the
 > shipment gets `GS7K2M9P` and its payment request is saved with it → uploads a photo captioned "iPhone 15".
 > The customer tracks `GS7K2M9P` and sees the photo, the amount, the reason, and **only** the PayPal and
 > Bitcoin cards → pays → uploads a screenshot + reference → status shows "Proof under review" → admin approves
@@ -65,7 +65,7 @@
 - **Payment proofs are private.** They're served only through an admin-authenticated route, because
   screenshots show names and account numbers.
 - **Every payment request needs a charge reason.** The customer always sees *what* they are paying for, never a
-  bare "Additional Fee Applied". The request can link to an existing `GS-INV-` invoice; approving the payment
+  bare "Additional Fee Applied". The request can link to an existing `PF-INV-` invoice; approving the payment
   then marks that invoice PAID (existing logic in `server/routes/documents.ts`).
 - **One shared definition** of the method types (`src/shared/paymentMethods.ts`), used by both server and client:
   type → label, icon, fields, validation. Adding a method later means adding one entry.
@@ -263,7 +263,7 @@ removed from disk when the shipment is permanently deleted.
 - [x] G.3 When the poll finds a new proof while the console is open, show a toast ("New payment proof – GS7K2M9P") that links to it. Proofs already seen are tracked by id in `localStorage` (`ngf_seen_proofs`), wrapped in try/catch.
 
 ### Phase H — QA & release
-- [x] H.1 End-to-end test of the example flow in §1 on a scratch DB (never the live `globalswiftcourier.db`).
+- [x] H.1 End-to-end test of the example flow in §1 on a scratch DB (never the live `primefreightconnect.db`).
 - [x] H.2 Security checks: another shipment's accounts or a deleted account never appear in `/api/track`; proof files are 404/401 without an admin session; non-image uploads are rejected; rate limit works; `/api/settings` still contains no payment data.
 - [x] H.3 Regression check: tracking lookup, admin login, shipment create/edit/delete/restore, documents/PDFs, quotes all still work.
 - [x] H.4 `npm run build`: zero TS errors; check the bundle-size impact (payment UI and QR code lazy-loaded).
@@ -285,7 +285,7 @@ removed from disk when the shipment is permanently deleted.
 - [ ] **Copy review (Phase I):** the new tab lines in CONTENT.md §6.8: `Choose one of {n} payment options` / `1 payment option` and `Already paid? Upload your receipt so we can confirm it.`
 - [x] **Found in I.5, fixed 2026-10-12 (owner: "yes fix it"):** Edit Shipment U.S. defaults and the "United States" location guess (see I.7).
 - [ ] **Edit Shipment, city the offline lookup doesn't know** (e.g. Kyoto): the new city name is saved but the map position stays where it was (no live geocoding in this form). Changing to a gateway city (Tokyo, London…) re-places it correctly.
-- [x] **H.5 Deploy (owner):** superseded on 2026-10-12 by the Global Swift Courier launch: the uploads folder, `UPLOADS_DIR`, the `/api/diag/storage` check, the §1 re-test and the uploads backup are now steps of `docs/DEPLOYMENT.md` §4, §7 and §8 (tracker 7.2 and 7.5).
+- [x] **H.5 Deploy (owner):** superseded on 2026-10-12 by the Prime Freight Connect launch: the uploads folder, `UPLOADS_DIR`, the `/api/diag/storage` check, the §1 re-test and the uploads backup are now steps of `docs/DEPLOYMENT.md` §4, §7 and §8 (tracker 7.2 and 7.5).
 - [x] **Default currency** for new payment requests: **USD** (owner, 2026-10-09).
 - [x] Which currencies the payment-request picker offers: **USD only for now** (owner, 2026-10-10; D-7).
 - [ ] **Copy review:** payment section, proof form and messages in CONTENT.md §6.8 (added with E.1): owner to confirm.

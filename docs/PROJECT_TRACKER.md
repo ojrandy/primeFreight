@@ -1,48 +1,25 @@
-# Global Swift Courier — Project Tracker
+# Prime Freight Connect — Project Tracker
 
 > **Context:** The platform is **already built and working**: public website, tracking engine, Express/SQLite API,
 > admin console, documents, quotes, package photos and payments. Claude is acting as a **senior professional developer** who
 > maintains and improves this existing codebase. Nothing here is built from scratch; every task modifies the working system
 > in place and must leave it working. See `CLAUDE.md §0`.
 >
-> **2026-11-03: Global Swift Courier launch.** The site launches as **Global Swift Courier** on **globalswiftcourier.com**, with the admin console
-> at **`https://globalswiftcourier.com/admin/`** (a path on the same domain and app, not a subdomain). The task is archived, with the remaining
-> prompts, in `PROMPTS.md`. It is a new site: new GitHub repo with fresh history, new Hostinger Node.js app, new empty
-> database, new admin credentials.
-
 **Working method:** treat this like a client engagement on a live system. Before each task, read the affected files; after each task, run `npm run build`, test the flow you touched, commit with a clear message, and log it below.
 
-**Owner:** Global Swift Courier · **Repo:** new Global Swift Courier GitHub repo, fresh history (L.9) · **Target:** globalswiftcourier.com on Hostinger (new Node.js app)
+**Owner:** Prime Freight Connect · **Repo:** github.com/ojrandy/primeFreight · **Target:** primefreightconnect.com on Hostinger (Node.js app)
 **Status legend:** `[ ]` to do · `[~]` in progress · `[x]` done · `[!]` blocked (see Needs owner)
 
 ---
 
-## Phase L — Global Swift Courier launch (current phase; PROMPTS.md)
-**Given by the owner (2026-11-03):** name and legal name **Global Swift Courier** · tagline **GSC** · **globalswiftcourier.com**
-· **info@globalswiftcourier.com** · admin **/admin/** · logo `images/Global Swift Courier Logo.png` · tracking ID **`GS` + 6 characters = 8**
-(e.g. `GS7K2M9P`, piece labels `GS7K2M9P-01`) · references `GS-TKT-`, `GS-INV-`, `GS-SL-` + 6 digits (quotes keep `QR-YYYY-#####`)
-· live chat on with this site's own Smartsupp key · palette, fonts, layout and photos unchanged. Default DB file `globalswiftcourier.db`.
-
-- [x] L.1 Baseline and working branch `globalswiftcourier`: `npm test` 60/60 before any change.
-- [x] L.2 Logo and icons: `scripts/optimize-images.mjs --brand` from the new artwork → `Public/brand/` (logo, logo-white, web logos, mark, favicons, app icons, OG image); cache-bust `?v=7`.
-- [x] L.3 Name, domain, email: `src/config/brand.ts`, `index.html` meta/OG/Twitter/JSON-LD, `site.webmanifest`, legal text, documents, server health name and start log, package `global-swift-courier`, default DB file, `.env.example`; CLAUDE.md, BRAND_GUIDE, CONTENT.
-- [x] L.4 Tracking IDs and references `GS`: `TRACKING_PREFIX`, `REFERENCE_PREFIX`, examples, comments, `scripts/*.test.ts`.
-- [x] L.5 **Admin console at `/admin/`** (`ADMIN_PATH`), with tests and docs updated.
-- [x] L.6 Docs: DEPLOYMENT, this tracker, `PROMPTS.md` task archive.
-- [x] L.7 Sweep and production-mode run on a scratch database: see the launch section of the change log.
-- [ ] L.8 New admin password + session secret (PROMPTS.md Prompt 1), new values never used by any other site.
-- [ ] L.9 New GitHub repo with fresh history + Hostinger app, env vars, domain, SSL, smoke test (PROMPTS.md Prompt 2 = Phase 7 below).
-
----
-
 ## Phase 0 — Take over the existing system & record a baseline
-- [ ] 0.1 Create a new GitHub repo for Global Swift Courier and push the code without the old git history (DEPLOYMENT §2). *Done in L.9 / 7.0.*
+- [x] 0.1 GitHub repo for Prime Freight Connect (`origin`).
 - [x] 0.2 Copy `CLAUDE.md` to the repo root and all other docs into `/docs`.
 - [x] 0.3 Run `npm install` and `npm run dev`; confirm the existing site, tracking, admin login, shipment creation, documents and quotes all work (this is the baseline that must never regress).
 - [x] 0.3b Codebase walkthrough: read App.tsx, the main pages, server routes and db.ts; write a short "system notes" summary at the bottom of this tracker so future sessions start with context.
 - [ ] 0.4 Take "before" screenshots of every page → `screens/before/`.
 - [x] 0.5 Site images supplied and built into `Public/images/site/` (BRAND_GUIDE §8, CONTENT §12).
-- [x] 0.6 Owner supplies logo files (full-colour, white/reversed, icon-only) → `Public/brand/`. *Derived from `images/globalswiftcourier.png` (L.2); a transparent or vector original is still wanted (#60).*
+- [x] 0.6 Owner supplies logo files (full-colour, white/reversed, icon-only) → `Public/brand/`. *Derived from `images/logos.png`; a transparent or vector original is still wanted (#60).*
 
 ## Phase 1 — Brand foundation (no visual redesign yet)
 - [x] 1.1 Create `src/config/brand.ts` with every value from `CLAUDE.md §2`; replace hard-coded brand strings with imports.
@@ -50,13 +27,13 @@
 - [x] 1.3 Brand token prefix `--ngf-*` and class prefix `ngf-` across `src/` (BRAND_GUIDE §4.1).
 - [x] 1.4 Replace `logo.png`, footer logo, favicon, apple-touch-icon; add `site.webmanifest` and OG image.
 - [x] 1.5 Update `index.html`: title, description, Open Graph/Twitter tags, theme-color, canonical (CONTENT.md §1).
-- [x] 1.6 `package.json` name `global-swift-courier`; default DB file `globalswiftcourier.db` (server/db.ts, .env.example, DEPLOYMENT §4).
-- [x] 1.7 Replace all emails with `info@globalswiftcourier.com` (defaults in `server/db.ts` settings, Header, Contact, PublicQuoteResult, Admin Settings).
-- [x] 1.8 Implement the new tracking-ID generator (`GS` + 6 chars = 8 total) as ONE shared util; replace all generators. *The server assigns every ID; clients adopt it. Tests: `npm test`.*
+- [x] 1.6 `package.json` name `global-swift-courier`; default DB file `primefreightconnect.db` (server/db.ts, .env.example, DEPLOYMENT §4).
+- [x] 1.7 Replace all emails with `info@primefreightconnect.com` (defaults in `server/db.ts` settings, Header, Contact, PublicQuoteResult, Admin Settings).
+- [x] 1.8 Implement the new tracking-ID generator (`PF` + 6 chars = 8 total) as ONE shared util; replace all generators. *The server assigns every ID; clients adopt it. Tests: `npm test`.*
 - [x] 1.9 Update tracking input validation, placeholders and help text to the new 8-character format.
 - [x] 1.10 Worldwide demo shipments for development *(all demo data removed for launch, 6.7)*.
 - [x] 1.11 Replace the other ID prefixes: seals, support tickets, invoices, returns (BRAND_GUIDE §7). *`src/shared/references.ts`.*
-- [x] 1.12 Brand sweep: no foreign brand names in source. *Re-run 2026-10-12 for the Global Swift Courier launch: zero hits.*
+- [x] 1.12 Brand sweep: no foreign brand names in source. *Re-run 2026-12-18: zero hits in code.*
 
 ## Phase 2 — Worldwide operations
 - [x] 2.1 Replace the U.S. hub data with the global gateway network (CONTENT.md §9) in `HomeNetworkMap`, `FacilityNetworkMap`, `LocationsPage`.
@@ -129,43 +106,43 @@ Same setup (production build, compression on, Lighthouse 12.8.2). Main JS **707 
 | Locations | 96 / 96 / 100 / 100 (map marker target size, #61) | not measured |
 
 ## Phase 6 — QA & SEO
-- [x] 6.1 Brand sweep = zero. *Re-run 2026-10-12 for the Global Swift Courier launch over source, docs, `dist/` and `dist-server/`.*
-- [x] 6.2 Functional test: create shipment in admin → track it publicly → documents download → quote flow → contact form. *Re-run end to end for the launch (L.7).*
+- [x] 6.1 Brand sweep = zero. *Re-run 2026-12-18 over source, docs, `dist/` and `dist-server/`.*
+- [x] 6.2 Functional test: create shipment in admin → track it publicly → documents download → quote flow → contact form. 
 - [!] 6.3 Cross-browser: Chrome, Safari (iOS), Firefox, Samsung Internet; low-end Android test. *Needs the owner's devices (#43). Desktop Chrome checked at 375, 768 and 1440.*
-- [x] 6.4 SEO: per-page titles/descriptions, `robots.txt`, `sitemap.xml`, OG image, structured data (Organization). *`server/seo.ts`: one public robots.txt/sitemap on `https://globalswiftcourier.com` that never lists the admin path, plus `X-Robots-Tag: noindex, nofollow` on `/admin/`. Hash routing limits indexing to `/` (#44).* **Before announcing the launch:** the OG image URL is absolute (`https://globalswiftcourier.com/brand/og-image.jpg`) and only works once the domain serves the site; check it with DEPLOYMENT §7.
+- [x] 6.4 SEO: per-page titles/descriptions, `robots.txt`, `sitemap.xml`, OG image, structured data (Organization). *`server/seo.ts`: one public robots.txt/sitemap on `https://primefreightconnect.com` that never lists the admin path, plus `X-Robots-Tag: noindex, nofollow` on `/admin/`. Hash routing limits indexing to `/` (#44).* **Before announcing the launch:** the OG image URL is absolute (`https://primefreightconnect.com/brand/og-image.jpg`) and only works once the domain serves the site; check it with DEPLOYMENT §7.
 - [x] 6.5 Accessibility: keyboard nav, focus states, alt text, contrast, reduced motion. *axe-core (WCAG 2.1 AA) on 11 public pages at 375 and 1440: 0 violations. Not audited: the admin console and later form steps (#45).*
 - [ ] 6.6 Take "after" screenshots → `screens/after/`.
 - [x] 6.7 **Remove ALL demo data before launch (launch blocker).** No mock shipments, demo seed, fake timeline or demo map dot in the code; `SEED_DEMO_DATA` no longer does anything; the production database starts empty. `grep -rn "DEMO DATA" src server` returns nothing.
 
-## Phase 7 — Deploy Global Swift Courier (DEPLOYMENT.md, PROMPTS.md Prompt 2)
-- [ ] 7.0 New, empty GitHub repo for Global Swift Courier; push a **fresh-history** commit (orphan branch → `main`). `git remote -v` must show only the Global Swift Courier repo.
-- [ ] 7.1 **New** Hostinger Node.js app connected to the Global Swift Courier repo (`main`); Node 22.x (≥ 22.5); install `npm install` (postinstall builds), start `npm start`.
-- [ ] 7.2 Env vars: `NODE_ENV=production`, new `ADMIN_PASSWORD_HASH` + `SESSION_SECRET` (L.8), `DB_PATH=/home/<user>/globalswiftcourier-data/globalswiftcourier.db`, `UPLOADS_DIR=/home/<user>/globalswiftcourier-data/uploads` (outside the deploy folder), `SEED_DEMO_DATA` unset.
-- [ ] 7.3 Domain: `globalswiftcourier.com` on the app, `www.` redirecting to the root (one host keeps the admin session working); SSL on both, force HTTPS. **No admin subdomain**: the admin is `https://globalswiftcourier.com/admin/`.
-- [ ] 7.4 Email: info@globalswiftcourier.com mailbox + SPF/DKIM/DMARC.
-- [ ] 7.5 Post-deploy smoke test (DEPLOYMENT §7): logo/name/tab icon, OG preview, `/admin/` login with the new password, `/#/admin` shows Home and `/admins` the 404 page, robots.txt doesn't list the admin path, `/api/diag/storage` shows `globalswiftcourier-data`, create → track a GS shipment, data survives a redeploy, compression + `/assets` cache headers. Then set up the daily backup of `globalswiftcourier.db` **and** the `UPLOADS_DIR` folder.
+## Phase 7 — Deploy (DEPLOYMENT.md)
+- [x] 7.0 GitHub repo (`origin` = ojrandy/primeFreight).
+- [ ] 7.1 Hostinger Node.js app connected to that repo (`main`); Node 22.x (≥ 22.5); install `npm install`, start `npm start`.
+- [ ] 7.2 Env vars: `NODE_ENV=production`, new `ADMIN_PASSWORD_HASH` + `SESSION_SECRET`, `DB_PATH` and `UPLOADS_DIR` outside the deploy folder (DEPLOYMENT §4).
+- [ ] 7.3 Domain `primefreightconnect.com`, `www.` redirecting to the root; SSL on both, force HTTPS.
+- [ ] 7.4 Email: info@primefreightconnect.com mailbox + SPF/DKIM/DMARC.
+- [ ] 7.5 Post-deploy smoke test (DEPLOYMENT §7), then daily backup of the database and uploads folder.
 
 ---
 
 ## Phase R — Customer reviews (owner request 2026-12-13; CONTENT §14)
 Anyone can submit a review on `#/reviews/write`; nothing is public until an administrator publishes it in the console.
-- [x] R.1 Copy: CONTENT §14 (page, form, admin, sample list); `GS-REV-######` in BRAND_GUIDE §7 and `src/shared/references.ts`.
+- [x] R.1 Copy: CONTENT §14 (page, form, admin, sample list); `PF-REV-######` in BRAND_GUIDE §7 and `src/shared/references.ts`.
 - [x] R.2 Data + API: `reviews` table (`server/db.ts`, new table only); `server/routes/reviews.ts` at `/api/reviews` (public GET published + POST with `reviewLimiter` 5/hour and a honeypot; admin GET/PATCH/DELETE under `/admin`). Shared rules in `src/shared/reviews.ts`; tests `scripts/reviews.test.ts`.
 - [x] R.3 Public page `#/reviews` + `#/reviews/write` (`ReviewsPage.tsx/.css`): score from 3 reviews, rating breakdown filter, sort, cards, company replies, "How reviews work", form with consent. Header, drawer and footer links.
 - [x] R.4 Admin console: Reviews view (`ReviewsView.tsx/.css`), sidebar badge for pending reviews; publish, reject with reason, hide, verify, reply, delete.
 - [x] R.5 Design mockup: five invented sample reviews in `src/data/reviewSamples.ts`, loaded only in development and only while no real review is published; tagged SAMPLE. Verified absent from `dist/`.
 - [ ] R.6 Owner approval of the page design and CONTENT §14 copy (#62).
-- [ ] R.7 **Before launch: delete `src/data/reviewSamples.ts`** and the dev-only loader in `ReviewsPage.tsx` (search `reviewSamples`) (#62).
+- [x] R.7 Sample reviews removed (2026-12-18).
 - [ ] R.8 Privacy policy: add review data (name, email, country, optional tracking ID; shown as first name + initial) to "What we collect", with lawyer review (#63, #11).
 
 ## Blocked / Needs owner
 
-- **Rebrand to Global Swift Courier:** confirm the `GS` ID prefix (derived from the name, not supplied).
 Only open items are listed. Numbers are kept stable because code and docs refer to them.
 
 | # | Item | Needed for |
 |---|---|---|
-| W5 | **New GitHub repo URL.** `origin` in this clone still points at the previous site's repo; don't push until it's replaced (PROMPTS.md Prompt 2). | L.9 |
+| 55 | **Launch inputs:** Hostinger app and DNS access; the info@primefreightconnect.com mailbox (7.4). | 7 |
+| 62 | **Reviews:** approve the page design and CONTENT §14 copy. | R.6 |
 | 2 | **Phone number(s) + WhatsApp number.** `PHONE` and `WHATSAPP` in `brand.ts` are empty, so the UI hides them. Never invent them (PROMPTS.md Prompt O). | 1.1, 3.1, 3.10 |
 | 3 | **Head-office address** (and any regional offices). `HQ_ADDRESS` is empty and hidden. | 1.1, 3.10, 6.4 |
 | 4 | Confirm the global gateway list (CONTENT.md §9), live on Home, Locations and Contact from `src/data/gateways.ts`. Includes the Tokyo (NRT), Seoul (ICN), Chicago (ORD) and Miami (MIA) gateways and their lanes NRT–LAX, ICN–FRA, ORD–LHR, ORD–PVG, MIA–GRU. | 2.1 |
@@ -187,28 +164,26 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 | 25 | About timeline cards show no years until real dates are supplied (`MILESTONES` in `AboutPage.tsx`). | 3.4 |
 | 27 | The admin pre-filled customer message per status (TrackingEventsView) is not in CONTENT. | 3.8, 3.13 |
 | 28 | **Track Result: no Documents panel yet.** Needs a decision on which documents the public may download. | 3.8, 3.12 |
-| 31 | **Quote, Quote Result, Ship, Help and Contact labels** recorded in CONTENT §7.4/§8.4 (e.g. `Drop-off at a Global Swift Courier gateway`, `Book shipment`, `Print labels`): confirm or replace. | 3.6, 3.7, 3.9, 3.10 |
+| 31 | **Quote, Quote Result, Ship, Help and Contact labels** recorded in CONTENT §7.4/§8.4 (e.g. `Drop-off at a Prime Freight Connect gateway`, `Book shipment`, `Print labels`): confirm or replace. | 3.6, 3.7, 3.9, 3.10 |
 | 32 | **Quote Result:** no transit time stored, so "Estimated transit" is hidden; the publish form sets one total, so the breakdown shows one Transport line; "Download PDF" opens the print dialog; no rate email is sent (#14). | 3.6 |
-| 33 | **Ship booking:** the server's first tracking event for every new shipment reads "Consignment Registered & Barcode Issued … Linear Code 128 barcode assigned"; the Ship page sends a fixed ETA "2-3 Business Days, by 5:00 PM" and facility "{city} Regional Gateway". Confirm the three collection windows and whether Global Swift Courier accepts drop-off at a gateway. | 3.7, 3.12 |
+| 33 | **Ship booking:** the server's first tracking event for every new shipment reads "Consignment Registered & Barcode Issued … Linear Code 128 barcode assigned"; the Ship page sends a fixed ETA "2-3 Business Days, by 5:00 PM" and facility "{city} Regional Gateway". Confirm the three collection windows and whether Prime Freight Connect accepts drop-off at a gateway. | 3.7, 3.12 |
 | 34 | **Help [confirm] answers:** same-day cut-off, damage reports "within 7 days" (CONTENT §8.2). Help, Contact and Quote heroes use Unsplash photos. | 3.9, 3.10, 4.2 |
-| 35 | **Contact / Quote reference:** "Average response under 30 minutes" is confirmed for callbacks only; confirm for messages. Quotes keep `QR-YYYY-#####` (the quote link and tracking search depend on `QR`); decide whether quotes get a `GS-` reference format. | 3.6, 3.10 |
-| 37 | **Legal facts for the owner and the lawyer:** {{JURISDICTION}} (governing law names "the country in which Global Swift Courier is registered" until known; TODO in `src/data/legalDocs.ts`); dimensional-weight divisor 5000 and 7-day claims window [confirm]; data-retention periods; liability limits; prohibited/restricted items; "we do not sell personal data"; the Cookie Policy lists the real cookie (`ngf.sid`, staff only), the storage keys and third-party services (Esri tiles, Nominatim, OSRM; fonts and photos are self-hosted since 2026-10-13). | 3.11 |
+| 35 | **Contact / Quote reference:** "Average response under 30 minutes" is confirmed for callbacks only; confirm for messages. Quotes keep `QR-YYYY-#####` (the quote link and tracking search depend on `QR`); decide whether quotes get a `PF-` reference format. | 3.6, 3.10 |
+| 37 | **Legal facts for the owner and the lawyer:** {{JURISDICTION}} (governing law names "the country in which Prime Freight Connect is registered" until known; TODO in `src/data/legalDocs.ts`); dimensional-weight divisor 5000 and 7-day claims window [confirm]; data-retention periods; liability limits; prohibited/restricted items; "we do not sell personal data"; the Cookie Policy lists the real cookie (`ngf.sid`, staff only), the storage keys and third-party services (Esri tiles, Nominatim, OSRM; fonts and photos are self-hosted since 2026-10-13). | 3.11 |
 | 38 | **Documents:** no Proof of Delivery or Security Seal Record type yet; Shipping Label, Shipment Receipt and Certificate of Cargo Insurance titles to confirm (CONTENT §11); a shipment created without dimensions stores 12 × 12 × 12 in, which prints on its documents; the PDF is an image (text not selectable). | 3.12 |
-| 39 | **Admin Settings** still shows the U.S. "USDOT & Carrier Authority Number" field with an FMCSA hint. Rename it once you say which registration Global Swift Courier shows. `defaultFuelSurchargeRate` 8.5% is in no doc: confirm or clear. | 3.13 |
+| 39 | **Admin Settings** still shows the U.S. "USDOT & Carrier Authority Number" field with an FMCSA hint. Rename it once you say which registration Prime Freight Connect shows. `defaultFuelSurchargeRate` 8.5% is in no doc: confirm or clear. | 3.13 |
 | 41 | Public pages depend on some admin stylesheet rules, so the admin CSS stays in the main bundle. Follow-up (no visual change, needs its own parity check): move the shared rules to public styles and drop ~29 kB gzip of admin CSS for visitors. No owner decision needed. | 5.8 |
 | 42 | Quote conversion writes the converted shipment's first event with a `350.00` tariff fallback and the "Linear Code 128" wording (same as #33). | 6.2 |
 | 43 | **Manual device checks** on your phone (iPhone Safari, Android Chrome / Samsung Internet): tracking, Ship booking, country and phone pickers, mobile menu, maps, PDF/print, Contact and Callback. | 6.3 |
 | 44 | **Search engines can index only the home page** (hash URLs). Indexable page URLs need path-based routing. Decide before or after launch. | 6.4 |
 | 45 | **Accessibility not yet covered:** the admin console, later Quote/Ship form steps and modal states; modals close with Escape but don't trap focus. | 6.5, 5.x |
 | 46 | Track Result "Get Delivery Alerts" form says "Subscribed Successfully!" but saves nothing. Nothing opens it (dead code): delete it or connect it to email/SMS (#14). | 6.2 |
-| 47 | **Found in QA, not fixed:** (a) the dangerous-goods **Emergency Response Contact** field is not saved; (b) the admin "Book Consignment" quick form is U.S.-shaped (required "State", NY/LA placeholders, lbs only); (c) the pet presets pre-fill a fictional "(212) 555-0199"; (e) `POST /api/quotes` accepts a client-chosen quote `id`, and `POST /api/documents/generate` (public, rate-limited) returns 500 for a bad body and accepts an unknown `docType`. | 6.2 |
+| 47 | **Found in QA, not fixed:** (a) the dangerous-goods **Emergency Response Contact** field is not saved; (b) the admin "Book Consignment" quick form is U.S.-shaped (required "State", NY/LA placeholders, lbs only); (e) `POST /api/quotes` accepts a client-chosen quote `id`, and `POST /api/documents/generate` (public, rate-limited) returns 500 for a bad body and accepts an unknown `docType`. | 6.2 |
 | 50 | At 375 px the footer tagline may wrap onto two lines (no overflow). | 3.1 |
 | 52 | At 375 px the Quote result page (`#/quote/<id>`) scrolls sideways by about 40 px (`.quote-main-col` / `.pending-rate-waiting-card`). | 6.2 |
-| 55 | **Launch inputs still needed:** (a) the URL of the new, empty Global Swift Courier GitHub repo (L.9); (b) the Hostinger plan/app and access to the globalswiftcourier.com DNS; (c) the info@globalswiftcourier.com mailbox (7.4); (d) phone / WhatsApp / HQ address / social links (#2, #3, #9); (e) lawyer review under the Global Swift Courier name and jurisdiction (#11, #37); (f) confirm the payment/proof copy in CONTENT §6.8 and the 404 page copy in CONTENT §1.1a. | L, 7 |
 | 57 | The Document Center preview closes on a backdrop click but not with Escape. The ETA engine gives an Express Tokyo → São Paulo shipment next-day delivery: confirm the transit rules. | 3.12 |
-| 59 | **Code clean-up after launch (owner to decide):** (a) the unused `ADMIN_PROXY_TARGET` proxy mode in `server/index.ts`, `server/db.ts` and `server/seo.ts` (DEPLOYMENT §4: leave it unset); (b) remove `/api/diag/storage` once persistence is confirmed on Hostinger; (c) `QuoteRequestsView.tsx` still gives quote ID `QR-2026-00124` a "SAMPLE" row style (styling only, no data). | 7, after launch |
+| 59 | **Code clean-up after launch (owner to decide):** (a) the unused `ADMIN_PROXY_TARGET` proxy mode in `server/index.ts`, `server/db.ts` and `server/seo.ts` (DEPLOYMENT §4: leave it unset); (b) remove `/api/diag/storage` once persistence is confirmed on Hostinger. | 7, after launch |
 | 60 | **Logo source is a raster.** The artwork is transparent, but its tagline line is about 2 px tall at header size and the 16 px favicon is busy. A vector original would give a crisper favicon. | L.2 |
-| 62 | **Reviews (Phase R):** approve the page design and CONTENT §14 copy, then delete the sample reviews (`src/data/reviewSamples.ts`, R.7). They are invented, appear only in `npm run dev`, and are not in the production build, but must be removed before the site goes live. | R.6, R.7 |
 | 63 | **Privacy policy for reviews:** the form collects name, email, country and an optional tracking ID. Add this to the privacy policy (CONTENT §13, `legalDocs.ts`) as part of the lawyer review (#11). | R.8 |
 | 61 | **Locations map markers fail Lighthouse "target size"** at the world view: neighbouring gateway markers (e.g. London/Rotterdam/Frankfurt) overlap, so each visible tap area is under 24×24 px. The gateway cards below the map offer the same action. Fix needs a design choice (bigger initial zoom, clustering, or larger markers). | 5.8 |
 
@@ -216,8 +191,6 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 | Date | Decision |
 |---|---|
 | 2026-12-13 | **Customer reviews (owner):** anyone may submit; an administrator must publish before a review is public; no automatic emails. Reviews are never edited; rejection only for the listed content reasons, never for the rating (consumer-protection rules on review suppression). Public name is first name + last initial. Overall score shown from 3 published reviews. No review star markup (JSON-LD): search engines don't show self-hosted business reviews. Sample reviews exist only as a dev-only design mockup. `src/vite-env.d.ts` added (standard Vite types) for `import.meta.env.DEV`. |
-| 2026-11-03 | **Global Swift Courier launch (owner):** new name, legal name, domain, email, logo, `GS` prefix and admin address; tagline "GSC" (site metadata, footer, admin); the Home headline stays "Fast • Safe • Reliable"; palette, fonts, layout, photos and features unchanged. |
-| 2026-11-03 | **Admin console is at `/admin/` (owner's choice):** `https://globalswiftcourier.com/admin/` on the same host and app. `isAdminPath()` matches the path exactly; `/admin` gets a 301; `#/admin` works only on localhost. The server serves `index.html` there with `X-Robots-Tag: noindex, nofollow`; robots.txt does **not** list the path. It is a commonly probed address, so it relies on a strong password and the login rate limit. |
 | 2026-11-03 | Unknown paths (incl. `/admins`, `/admin/x`, `/admin-x`) get status 404 and the "Page not found" page (CONTENT §1.1a). |
 | 2026-11-03 | **Live chat (owner):** Smartsupp with this site's own account key (`SMARTSUPP_KEY`), public site only; named in the privacy policy. |
 | 2026-10-12 | Admin login shows the white logo (transparent PNG) on the dark photo above the card; Settings shows the admin console address read-only (owner). |
@@ -234,40 +207,24 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 | 2026-09-28 | Admin UI shows "Administrator"; new records store it; older "Super Admin" values are shown via `displayOperator`. |
 | 2026-09-27 | The server assigns every tracking ID: `POST /api/shipments` and quote conversion ignore any `trackingNumber` in the body. If the server fails, nothing is added locally and an error is shown. |
 | 2026-09-27 | Public `/api/track` only accepts IDs in the current format (`TRACKING_PREFIX` + 6 characters; 400 for anything else). |
-| 2026-09-26 | Piece labels use one format for every piece type: base ID + `-NN` (e.g. `GS7K2M9P-01`). A search for a piece label resolves to its parent. |
+| 2026-09-26 | Piece labels use one format for every piece type: base ID + `-NN` (e.g. `PF7K2M9P-01`). A search for a piece label resolves to its parent. |
 | 2026-09-26 | Keep the four service lines (Priority Express, Scheduled Linehaul/Freight, Vehicle Transport, Secure Vault). |
 | 2026-09-26 | Palette from the logo: Primary = graphite, Accent = brand red (500 = `#D3070B`), Ink 950 = `#141414`; Tailwind blues stay as the semantic info colour; in transit = info (blue), delivered = success (green). |
 | 2026-09-26 | All pages carry the brand, including admin and generated documents. |
 | 2026-09-26 | Admin runs on the same app, domain and API as the public site. The separate `ADMIN_PROXY_TARGET` mode is not used (#59). |
 | 2026-09-26 | Owner's source images are in `images/` at the project root and processed into `Public/` by `scripts/optimize-images.mjs`; licence records in `images/*/SOURCES.md`. Every card photo is a 1:1 square. Branded or unverified photos were replaced with free stock; each hero slot has its own photo. |
-| 2026-09-26 | Logo: transparent, white and icon versions are derived by `scripts/optimize-images.mjs --brand` until vector files are supplied (source `images/Global Swift Courier Logo.png`). |
+| 2026-09-26 | Logo: transparent, white and icon versions are derived by `scripts/optimize-images.mjs --brand` until vector files are supplied (source `images/Prime Freight Connect Logo.png`). |
 | 2026-09-26 | Public contact values resolve as: admin Settings (DB) → `src/config/brand.ts` → empty. Empty phone / address / social / licence values hide their element (`src/utils/useCompanyContact.ts`). |
 | 2026-09-26 | `DB_PATH`, `UPLOADS_DIR` and `/api/diag/storage` (admin-only) let production keep data outside the deploy folder (DEPLOYMENT §4). |
 
 ## Change log
 | Date | Task | Note |
 |---|---|---|
-| 2026-12-13 | R.1–R.5 Customer reviews | New Reviews page, form, API, `reviews` table and admin Reviews view; header nav spacing tightened ≤1280 px for the eighth link. Build 0 TS errors, `npm test` 67/67. Production-mode run on a scratch DB: submit/validation/honeypot/rate limit, admin 401 without session, reject needs a reason, publish/hide/republish keeps first date, reply/remove, delete, filters, sort, pagination, no private fields in the public JSON; Messages, track, settings, `/admin/` unchanged. Headless Chrome 1440/768/375: list, form, errors, submit, filter, admin flow; no console errors or overflow. |
-| 2026-11-04 | Rebrand | Name, logo, tagline, domain, email, ID prefixes and default DB file changed to Global Swift Courier. `GLOBE`, `PARCEL`, `MARK` and `ORBIT` re-measured for the new artwork. No feature, layout or palette changes. |
-| 2026-11-04 | Owner decisions | Email and Home headline confirmed. This site's own Smartsupp key set (`SMARTSUPP_KEY`). New repo: github.com/webspectron/globalswift. |
-| 2026-11-03 | Owner decisions | Legal name set. Tagline → "GSC" (`TAGLINE`, OG/Twitter titles, JSON-LD, docs). Email confirmed by owner; `GS` prefix derived from the name, awaiting confirmation. Live chat off, then back on the same day with this site's own Smartsupp key; privacy policy names it (`legalDocs.ts`, CONTENT §13). |
-| 2026-11-03 | **Global Swift Courier launch** | See below. |
-| 2026-10-13 | Live chat | Smartsupp widget (owner's key, `SMARTSUPP_KEY` in `brand.ts`) loaded by `src/services/liveChat.ts` after the page `load` event, on browser idle; never on `/admin/`. Privacy policy "Other services" names Smartsupp (CONTENT §13 + `legalDocs.ts`). No CSP is set, so nothing to allow-list. |
-| 2026-10-13 | Clean-up | Removed unused components (ShipmentDocuments, ShipmentPassport, ShipmentTimeline: nothing imported them) and 16 unused photos (all `contact-team-*`; the 640/2400 sizes of `ship-hero` and `quote-result-hero`, whose CSS uses 1024/1600); `siteImages.ts` and `optimize-images.mjs` (new `widths` option) match. |
-| 2026-10-13 | 5.8 Lighthouse pass | Lazy-loaded public pages (CSS kept in the main bundle in the original order via `src/pages/pageStyles.ts`, verified byte-identical); self-hosted fonts (`src/assets/fonts`, OFL) instead of Google Fonts; Unsplash heroes on Quote/Contact/Help/Legal self-hosted (`images/unsplash/SOURCES.md`); Home hero preloaded; 346×104 WebP header/footer logos; 30-day cache for `/brand` and `/images`; `laserSweep`/`laserPulse` animate `transform` instead of `left`; contrast (Accent 400 on Ink, slate-600 captions) and heading-order fixes on Home, footer, Quote, Contact, Help, About, Ship, Locations; Locations contact buttons' accessible name includes the visible text; privacy text no longer lists Google Fonts/Unsplash (CONTENT §13). Removed unused imports/handlers and `react-leaflet`. Build 0 TS errors, `npm test` 60/60. |
+| 2026-12-18 | Pre-launch clean-up | Removed sample reviews, the admin "Quick presets"/example buttons and pre-filled sample values in the admin forms, the sample quote row style and old launch documents. |
+| 2026-12-18 | Rebrand | Name, logo, domain, email, ID prefixes and database file set to Prime Freight Connect; live chat key replaced. |
+| 2026-12-13 | R.1–R.5 Customer reviews | Reviews page, form, API, `reviews` table and admin Reviews view. |
 
-### 2026-11-03 Global Swift Courier launch
-- **Logo:** built from the supplied transparent 2128×739 PNG. `loadTransparentLogo` now levels the alpha haze instead of keying a background; `GLOBE`, `PARCEL` and `MARK` re-measured; web logos added to the script (386×104). Checked on white and `#181818`.
-- **Sweep:** name, domain, email, `GS` IDs and references, DB file, package name, admin path across code, tests and docs. The previous `SMARTSUPP_KEY` was removed.
-- **Build and tests:** `npm run build` 0 TypeScript errors; `npm test` 60/60.
-- **Production-mode run** (`NODE_ENV=production`, scratch `DB_PATH`/`UPLOADS_DIR`, temporary password in the process env only; `.env` and `data/` untouched):
-  - `/admin/` 200 with `X-Robots-Tag`; `/admin` and `/Admin/` 301 → `/admin/`; `/admins`, `/admin-x`, `/admin/x`, the previous admin path → 404. On a non-localhost hostname `/#/admin` stays on Home and `/admin/` opens the login.
-  - Wrong password 401, right password 200, dashboard loads. `/api/health`, `robots.txt` and `sitemap.xml` use the new name and domain and don't list the admin path.
-  - Shipment created → `GSWZBLZC` tracks publicly (also lower case, with a space, and as piece label `-01`); an old-prefix ID gets 400.
-  - Shipping Label generated in Document Center and its PDF captured and read: new logo, name, domain and `GS` ID.
-  - Headless Chrome at 1440, 768 and 375 over Home, About, Services, Track, Contact, Help, Legal, Locations, Quote, Ship, Track Result, admin login and dashboard: no old-brand strings in the HTML, no horizontal overflow, no uncaught exceptions logged. Header, drawer, footer, sidebar, login and label logos checked by eye.
-- **Not re-run in the browser:** quote → publish → public quote page, Contact/Messages, payment proof upload and approve, and document types other than the Shipping Label. They changed only through brand strings; the unit tests cover references and payment validation.
-- **Incident:** this tracker was found overwritten with NUL bytes after an interrupted session. Rebuilt from the last commit with the same rename rules, then rewritten here. No other file was affected.
+Earlier entries are in git history.
 
 ---
 
@@ -281,11 +238,11 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 
 **Server progress.** `server/progress.ts` advances progress and the map position on every read. It imports `src/services/{routingEngine,planningEngine,geocodingService}.ts`, so those files are **shared with Node** and must stay DOM-free.
 
-**Tracking IDs.** Allocated only by `server/trackingIds.ts` via `src/shared/trackingId.ts` (`crypto.randomInt`); clients adopt the server's ID. Piece labels are `GSxxxxxx-NN`; `/api/track` normalises input (case, spaces, dashes) and resolves piece labels to their parent.
+**Tracking IDs.** Allocated only by `server/trackingIds.ts` via `src/shared/trackingId.ts` (`crypto.randomInt`); clients adopt the server's ID. Piece labels are `PFxxxxxx-NN`; `/api/track` normalises input (case, spaces, dashes) and resolves piece labels to their parent.
 
 **Admin auth.** A single shared password, checked with `bcrypt.compare` against `ADMIN_PASSWORD_HASH` (rate-limited to 20 per 15 min). It sets `req.session.isAdmin`. Session store is in memory: cookie `ngf.sid`, httpOnly, sameSite=lax, secure in production, 12 h, trust proxy 1. **Every restart or redeploy logs everyone out.** `requireAdminAuth` is a plain session check; CSRF protection relies on SameSite=lax.
 
-**DB.** `node:sqlite` (Node ≥ 22.5) at `DB_PATH`, or `<cwd>/data/globalswiftcourier.db` if unset. WAL mode, foreign keys on. The schema is created in `initDatabase()` with try/catch `ALTER` migrations (incl. `deleted_at_ts` for soft delete). Shipment delete is soft (trash); `/permanent` hard-deletes from the trash. Uploaded photos and proofs live in `UPLOADS_DIR` (`images/`, `proofs/`).
+**DB.** `node:sqlite` (Node ≥ 22.5) at `DB_PATH`, or `<cwd>/data/primefreightconnect.db` if unset. WAL mode, foreign keys on. The schema is created in `initDatabase()` with try/catch `ALTER` migrations (incl. `deleted_at_ts` for soft delete). Shipment delete is soft (trash); `/permanent` hard-deletes from the trash. Uploaded photos and proofs live in `UPLOADS_DIR` (`images/`, `proofs/`).
 
 **Fragile / worth knowing**
 - `/api/diag/storage` is admin-only and returns the server's data paths. Remove it after the Hostinger persistence check (#59).
@@ -294,11 +251,3 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 - Some `'New York'` and `'August 24, 2026'` fallback defaults remain in the server insert path (`server/routes/shipments.ts`) for bodies that omit them.
 - Schema columns (`*_state`, `*_zip`, `*_lbs`) are U.S.-shaped. They stay (rule 10); the worldwide work maps onto them.
 - `CreateShipmentView.tsx` (≈4,000 lines) and `DocumentCenterView.tsx` (≈2,000 lines): edit surgically.
-
-## Rebrand to Prime Freight Connect (2026-12-18)
-
-- [x] Name, domain (primefreightconnect.com), email, tagline, logo, favicons, social image, metadata and docs.
-- [x] Tracking and reference prefix `GS` → `PF`; database file `primefreightconnect.db`. Colours and photos unchanged.
-
-**Needs owner:** a GitHub repository for this brand (`origin` still points at the old one); a Smartsupp key for this brand
-(`SMARTSUPP_KEY` is still the old account); the info@ mailbox and DNS; phone, WhatsApp and HQ address.

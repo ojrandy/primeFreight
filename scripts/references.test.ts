@@ -3,8 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { generateReference, referenceFor, REFERENCE_PATTERN } from '../src/shared/references.ts';
 
-test('generateReference: GS-SL/TKT/INV/REV + 6 digits', () => {
-  for (const [kind, prefix] of [['seal', 'GS-SL-'], ['ticket', 'GS-TKT-'], ['invoice', 'GS-INV-'], ['review', 'GS-REV-']] as const) {
+test('generateReference: PF-SL/TKT/INV/REV + 6 digits', () => {
+  for (const [kind, prefix] of [['seal', 'PF-SL-'], ['ticket', 'PF-TKT-'], ['invoice', 'PF-INV-'], ['review', 'PF-REV-']] as const) {
     for (let i = 0; i < 500; i++) {
       const ref = generateReference(kind);
       assert.ok(ref.startsWith(prefix), ref);
@@ -16,5 +16,5 @@ test('generateReference: GS-SL/TKT/INV/REV + 6 digits', () => {
 test('referenceFor is stable per seed and well-formed', () => {
   assert.equal(referenceFor('invoice', 'INV-2026-48213'), referenceFor('invoice', 'INV-2026-48213'));
   assert.notEqual(referenceFor('invoice', 'INV-2026-48213'), referenceFor('invoice', 'INV-2026-48214'));
-  assert.match(referenceFor('invoice', 'x'), /^GS-INV-\d{6}$/);
+  assert.match(referenceFor('invoice', 'x'), /^PF-INV-\d{6}$/);
 });

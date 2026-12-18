@@ -332,7 +332,7 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
   // STEP 7 / Creation State
   // ----------------------------------------------------
   // Set from the server's response on create: the server assigns every tracking ID
-  // (BRAND_GUIDE §7). Until then the UI shows the GS······ placeholder.
+  // (BRAND_GUIDE §7). Until then the UI shows the PF······ placeholder.
   const [generatedTrackingNumber, setGeneratedTrackingNumber] = useState<string>('');
   const [createdShipmentRecord, setCreatedShipmentRecord] = useState<Shipment | null>(null);
   const [isCopied, setIsCopied] = useState(false);
@@ -763,7 +763,7 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
       }
     }
     setIsCreatingShipment(true);
-    // Piece labels (GSxxxxxx-NN) are stamped from the server-assigned ID in createShipment.
+    // Piece labels (PFxxxxxx-NN) are stamped from the server-assigned ID in createShipment.
     const formattedPieces = shipmentType === 'Vehicle'
       ? [
           {

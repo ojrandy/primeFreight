@@ -218,7 +218,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onTrack, onNavigate }) => {
   const activeGatewayTime = formatGatewayTime(activeGateway.timeZone, now);
   const activeGatewayLanes = getLanePartners(activeGateway.code).map((code) => getGateway(code)?.city ?? code);
 
-  // Stored as a message in the admin inbox; the server issues the GS-TKT reference.
+  // Stored as a message in the admin inbox; the server issues the PF-TKT reference.
   const handleCallbackSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!cbName.trim() || !cbPhone.trim() || cbSubmitting) return;

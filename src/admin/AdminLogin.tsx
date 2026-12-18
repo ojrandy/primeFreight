@@ -37,7 +37,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onNavigatePublic }) => {
 
   return (
     <div className="admin-login-shell">
-      <img src={LOGO_WHITE} alt={LOGO_ALT} className="admin-login-logo" width={2136} height={513} />
+      <img src={LOGO_WHITE} alt={LOGO_ALT} className="admin-login-logo" width={2132} height={316} />
       <div className="admin-login-card">
         <div className="admin-login-badge">
           <ShieldCheck size={22} />

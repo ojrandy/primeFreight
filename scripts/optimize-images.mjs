@@ -27,12 +27,14 @@ fs.mkdirSync(BRAND_OUT, { recursive: true });
 fs.mkdirSync(PHOTO_OUT, { recursive: true });
 
 // ---------------------------------------------------------------------------------------------
-// Logo: the supplied logo (images/Global Swift Courier Logo.png, 2128x739) is already transparent,
-// but its alpha channel is noisy: a faint haze (alpha under 16) around the artwork, and solid areas
-// that stop just short of fully opaque. Both are levelled here so edges stay clean on any surface.
+// Logo: the supplied file (images/logos.png, 2161x728, transparent) holds two lockups. Only the top
+// one, Prime Freight Connect, is used (LOGO_REGION). Its alpha channel is noisy: a faint haze
+// around the artwork, and solid areas that stop just short of fully opaque. Both are levelled here
+// so edges stay clean on any surface.
 // ---------------------------------------------------------------------------------------------
-const LOGO_SRC = 'Global Swift Courier Logo.png';
-const ALPHA_FLOOR = 16;   // at or below this is haze: fully transparent
+const LOGO_SRC = 'logos.png';
+const LOGO_REGION = { left: 0, top: 0, width: 2161, height: 345 };
+const ALPHA_FLOOR = 40;   // at or below this is haze: fully transparent
 const ALPHA_FULL = 200;   // at or above this is solid artwork: fully opaque
 
 async function loadTransparentLogo(input) {
@@ -63,28 +65,22 @@ async function trimTransparent(pngBuffer) {
 const redness = (r, g, b) => r - Math.max(g, b);
 const RED_MIN = 60;
 
-// Reversed logo for dark surfaces: every non-red pixel becomes white; red stays red.
+// Reversed logo for dark surfaces: red stays red; every other pixel has its lightness inverted, so
+// black lettering turns white and the truck keeps its windows, grille and wheel detail.
 async function toWhiteVersion(pngBuffer) {
   const { data, info } = await sharp(pngBuffer).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   for (let i = 0; i < data.length; i += 4) {
     if (redness(data[i], data[i + 1], data[i + 2]) < RED_MIN) {
-      data[i] = 255; data[i + 1] = 255; data[i + 2] = 255;
+      const light = 255 - Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+      data[i] = data[i + 1] = data[i + 2] = light >= 200 ? 255 : light;
     }
   }
   return sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer();
 }
 
-// Icon mark: the globe with its orbit arrow and parcel, centred on a transparent square. Measured on
-// the 2128x739 original: everything inside the globe's ring and the parcel outline is kept, plus the
-// red orbit arrow's tail and head (ORBIT); the speed lines and letters beside them are dropped.
-// Edges of the red parts fade softly.
-const GLOBE = { cx: 711, cy: 304, r: 240 };
-const PARCEL = [[738, 395], [830, 350], [950, 392], [950, 492], [835, 556], [738, 502]];
-const ORBIT = [
-  [[470, 290], [405, 400], [410, 466], [600, 466], [600, 290]],
-  [[860, 190], [1080, 92], [1085, 105], [890, 360], [860, 360]],
-];
-const MARK = { left: 400, top: 60, width: 700, height: 510 };
+// Icon mark: the truck cab and the front of its red trailer, centred on a transparent square. It is nearly square, so it stays
+// readable at tab-icon size. The outline is measured on the original.
+const MARK_OUTLINE = [[380, 135], [474, 100], [540, 90], [612, 100], [648, 140], [672, 200], [672, 278], [610, 296], [470, 290], [380, 252]];
 
 function insidePolygon(x, y, points) {
   let inside = false;
@@ -96,15 +92,9 @@ function insidePolygon(x, y, points) {
 }
 
 async function cropMark(pngBuffer) {
-  const { data, info } = await sharp(pngBuffer).extract(MARK).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { data, info } = await sharp(pngBuffer).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) {
-    const i = (y * info.width + x) * 4;
-    const sx = MARK.left + x, sy = MARK.top + y;
-    if (Math.hypot(sx - GLOBE.cx, sy - GLOBE.cy) <= GLOBE.r) continue;
-    if (insidePolygon(sx, sy, PARCEL)) continue;
-    const red = redness(data[i], data[i + 1], data[i + 2]);
-    if (red < RED_MIN || !ORBIT.some(points => insidePolygon(sx, sy, points))) data[i + 3] = 0;
-    else if (red < RED_MIN + 40) data[i + 3] = Math.round(data[i + 3] * (red - RED_MIN) / 40); // soft edge
+    if (!insidePolygon(x, y, MARK_OUTLINE)) data[(y * info.width + x) * 4 + 3] = 0;
   }
   return sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer();
 }
@@ -157,11 +147,15 @@ async function buildIcons(squareMark) {
 
 const LOGO_PNG = { palette: true, quality: 90, effort: 10, compressionLevel: 9 };
 const OG_BACKGROUND = '#181818'; // --ngf-ink-950, the dark hero/footer surface
-const OG_LOGO_WIDTH = 900;
+const OG_LOGO_WIDTH = 1060;
 const LOGO_WEB_HEIGHT = 104; // 2x the header's tallest size
 
+async function loadSourceLogo() {
+  return loadTransparentLogo(await sharp(path.join(SRC, LOGO_SRC)).extract(LOGO_REGION).png().toBuffer());
+}
+
 async function buildBrand() {
-  const transparent = await loadTransparentLogo(path.join(SRC, LOGO_SRC));
+  const transparent = await loadSourceLogo();
   const trimmed = await trimTransparent(transparent);
   await sharp(trimmed).png(LOGO_PNG).toFile(path.join(BRAND_OUT, 'logo.png'));
 
@@ -294,7 +288,7 @@ export type SiteImageName = keyof typeof SITE_IMAGES;
 
 // --icons rebuilds only the icon set, leaving the logos, OG image and photos untouched.
 if (process.argv.includes('--icons')) {
-  await buildIcons(await buildSquareMark(await loadTransparentLogo(path.join(SRC, LOGO_SRC))));
+  await buildIcons(await buildSquareMark(await loadSourceLogo()));
   console.log('Icons done.');
 } else if (process.argv.includes('--brand')) {
   // --brand rebuilds logos, mark, icons and the OG image, leaving the photos untouched.

@@ -690,8 +690,9 @@
   }
 
   .print-doc-logo {
-    height: 88px;
-    max-width: 300px;
+    height: auto;
+    width: 320px;
+    max-width: 100%;
     object-fit: contain;
     display: block;
   }

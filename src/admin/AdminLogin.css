@@ -32,9 +32,9 @@
 /* White logo (transparent PNG) straight on the dark photo, above the card. */
 .admin-login-logo {
   display: block;
-  height: 56px;
-  width: auto;
-  max-width: min(240px, 100%);
+  height: auto;
+  width: 320px;
+  max-width: 100%;
   object-fit: contain;
   margin-bottom: 1.5rem;
 }

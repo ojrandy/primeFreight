@@ -1,6 +1,6 @@
-# Global Swift Courier — Brand Guide
+# Prime Freight Connect — Brand Guide
 
-> **Context:** The Global Swift Courier platform is **already built and working**: public website, tracking engine, Express/SQLite API,
+> **Context:** The Prime Freight Connect platform is **already built and working**: public website, tracking engine, Express/SQLite API,
 > admin console, documents and quotes. Claude is acting as a **senior professional developer** maintaining and improving
 > this existing codebase. Nothing here is built from scratch; every task modifies the working system in place and must
 > leave it working. See `CLAUDE.md §0`.
@@ -11,20 +11,20 @@
 
 | Context | Use |
 |---|---|
-| Legal line, invoices, terms, footer copyright | **Global Swift Courier** (`LEGAL_NAME`) |
-| First mention on a page, titles, meta | **Global Swift Courier** (`COMPANY`) |
-| Repeated mentions, buttons, UI labels | **Global Swift Courier** (`COMPANY_SHORT`) |
+| Legal line, invoices, terms, footer copyright | **Prime Freight Connect** (`LEGAL_NAME`) |
+| First mention on a page, titles, meta | **Prime Freight Connect** (`COMPANY`) |
+| Repeated mentions, buttons, UI labels | **Prime Freight Connect** (`COMPANY_SHORT`) |
 
-All three come from `src/config/brand.ts`; never hard-code them. The full name is also the short name. `GS` is an ID prefix only, not a name for copy.
+All three come from `src/config/brand.ts`; never hard-code them. The full name is also the short name. `PF` is an ID prefix only, not a name for copy.
 
-Copyright line: `© {currentYear} Global Swift Courier. All rights reserved.` (year computed, not hard-coded).
+Copyright line: `© {currentYear} Prime Freight Connect. All rights reserved.` (year computed, not hard-coded).
 
 ## 2. Positioning
 
-**One line:** Global Swift Courier moves time-critical and high-value cargo across borders, with one tracking number
+**One line:** Prime Freight Connect moves time-critical and high-value cargo across borders, with one tracking number
 and one accountable team from pickup to proof of delivery.
 
-**Tagline:** *GSC* (`TAGLINE` in `brand.ts`).
+**Tagline:** *Prime Freight Connect* (`TAGLINE` in `brand.ts`).
 
 **Pillars** (every page should reinforce at least one):
 1. **Global reach.** Air, ocean and road connected under one network.
@@ -46,7 +46,7 @@ and one accountable team from pickup to proof of delivery.
 
 ## 4. Colour
 
-The palette follows the logo: black lettering with a red globe, arrow and parcel, and the red words "WIDE EXPRESS". Tokens live in
+The palette follows the logo: black lettering with red accents. Tokens live in
 `src/styles/tokens.css`.
 
 - **Brand Primary** = graphite (the logo black).
@@ -106,45 +106,44 @@ Keep the current, well-performing trio (already loaded in `index.html`):
 
 ## 6. Logo usage
 
-- Source: `images/Global Swift Courier Logo.png` (2128×739 transparent PNG; a vector original is still wanted). Black-and-white
-  globe with red orbit arrow and parcel beside red speed lines, black "GLOBAL" and "COURIER", red "SWIFT". The script levels the faint haze in its alpha channel.
+- Source: `images/logos.png` (2161×728 transparent PNG; a vector original is still wanted). The file holds two lockups;
+  only the top one is used: truck and aircraft swoosh, black "PRIME", red "FREIGHT", black "CONNECT".
   `scripts/optimize-images.mjs --brand` builds the files in `Public/brand/`: `logo.png` (full colour), `logo-white.png`
-  (dark surfaces: the black parts turned white, red kept), `mark.png` (the globe with its orbit arrow and parcel), `favicon.png`, `favicon-16.png`, `favicon-32.png`, `icon-192.png`,
-  `icon-maskable-512.png`, `apple-touch-icon.png` and `og-image.jpg` (1200×630). The site header and footer use
-  small WebP copies, `logo-web.webp` and `logo-white-web.webp` (386×104, resized from the PNGs with sharp); regenerate them
-  whenever the logo changes, and give them a new name or `?v=` query since `/brand` files are cached for 30 days.
+  (dark surfaces: red kept, everything else lightness-inverted), `mark.png` (the truck cab and front of the trailer),
+  the favicons and app icons, `og-image.jpg`, and the small WebP copies `logo-web.webp` and `logo-white-web.webp`
+  (702×104). `/brand` files are cached for 30 days, so after a logo change give them a new name or `?v=` query.
 - Header uses the full-colour logo on light surfaces, the white logo on Ink.
-- Clear space = height of the "Q" around the logo. Minimum width: 110px desktop, 96px mobile.
+- Clear space = height of the "C" in "CONNECT" around the logo. Minimum width: 220px (the lockup is about 6.7:1).
 - Never stretch, recolour, add shadows, or place on busy photos without an overlay.
 
 ## 7. Tracking ID and other identifiers
 
-**Tracking ID (8 characters exactly):** `GS` + 6 characters from the safe alphabet (`TRACKING_PREFIX` in `brand.ts`).
+**Tracking ID (8 characters exactly):** `PF` + 6 characters from the safe alphabet (`TRACKING_PREFIX` in `brand.ts`).
 
 ```
-Format:    GS + [6 chars]            e.g. GS7K2M9P, GSQ4X8TA
+Format:    PF + [6 chars]            e.g. PF7K2M9P, PFQ4X8TA
 Alphabet:  23456789ABCDEFGHJKLMNPQRSTUVWXYZ   (no 0/O, 1/I, to avoid misreading)
 Capacity:  32^6 = 1,073,741,824 unique IDs
-Regex:     ^GS[2-9A-HJ-NP-Z]{6}$
-Input:     trim, uppercase, strip spaces and dashes before validating ("gs 7k2-m9p" → GS7K2M9P)
+Regex:     ^PF[2-9A-HJ-NP-Z]{6}$
+Input:     trim, uppercase, strip spaces and dashes before validating ("pf 7k2-m9p" → PF7K2M9P)
 ```
 
 - One shared module, `src/shared/trackingId.ts`, used by the server and the client. **The server is the authority:**
   `server/trackingIds.ts` generates with `crypto.randomInt`, checks uniqueness against the DB and retries on collision.
-- **Multi-piece child labels:** base ID + piece suffix, e.g. `GS7K2M9P-01`, `GS7K2M9P-02`. The tracking ID
+- **Multi-piece child labels:** base ID + piece suffix, e.g. `PF7K2M9P-01`, `PF7K2M9P-02`. The tracking ID
   itself stays 8 characters, and a search for a child label resolves to the parent.
-- **Returns:** a return gets its own new GS ID and is linked to the original (no `RTO-` prefix).
+- **Returns:** a return gets its own new PF ID and is linked to the original (no `RTO-` prefix).
 
 **Other references** (`src/shared/references.ts`, prefix `REFERENCE_PREFIX`; not tracking IDs, so not bound by the
 8-character rule):
 
 | Reference | Format | Example |
 |---|---|---|
-| Security seal | `GS-SL-######` | GS-SL-892401 |
-| Support / contact ticket | `GS-TKT-######` | GS-TKT-418230 |
-| Invoice | `GS-INV-######` | GS-INV-004091 |
-| Customer review | `GS-REV-######` | GS-REV-305718 |
-| Tracking ID not yet assigned | `GS······` placeholder | shown until the server returns the ID |
+| Security seal | `PF-SL-######` | PF-SL-892401 |
+| Support / contact ticket | `PF-TKT-######` | PF-TKT-418230 |
+| Invoice | `PF-INV-######` | PF-INV-004091 |
+| Customer review | `PF-REV-######` | PF-REV-305718 |
+| Tracking ID not yet assigned | `PF······` placeholder | shown until the server returns the ID |
 | Quote | `QR-2026-#####` | server-issued; format still open (tracker Blocked #35) |
 
 ## 8. Imagery

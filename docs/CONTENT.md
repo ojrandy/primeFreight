@@ -1,6 +1,6 @@
-# Global Swift Courier — Content Deck (all site copy)
+# Prime Freight Connect — Content Deck (all site copy)
 
-> **Context:** The Global Swift Courier platform is **already built and working**: public website, tracking engine, Express/SQLite API,
+> **Context:** The Prime Freight Connect platform is **already built and working**: public website, tracking engine, Express/SQLite API,
 > admin console, documents and quotes. Claude is acting as a **senior professional developer** who maintains and improves this
 > existing codebase. Nothing here is built from scratch; every task modifies the working system
 > in place and must leave it working. See `CLAUDE.md §0`.
@@ -15,10 +15,10 @@ ship a page with a visible `{{…}}`. Hide the element if the value is missing.
 
 | Placeholder | Value |
 |---|---|
-| `{{COMPANY}}` | Global Swift Courier |
-| `{{LEGAL_NAME}}` | Global Swift Courier |
-| `{{EMAIL}}` | info@globalswiftcourier.com |
-| `{{DOMAIN}}` | globalswiftcourier.com |
+| `{{COMPANY}}` | Prime Freight Connect |
+| `{{LEGAL_NAME}}` | Prime Freight Connect |
+| `{{EMAIL}}` | info@primefreightconnect.com |
+| `{{DOMAIN}}` | primefreightconnect.com |
 | `{{PHONE}}` / `{{WHATSAPP}}` | TBD (owner) |
 | `{{HQ_ADDRESS}}` | TBD (owner) |
 | `{{YEAR_FOUNDED}}` | TBD (owner). If unknown, remove the "years" stat |
@@ -31,27 +31,27 @@ Spelling: International/British English (see BRAND_GUIDE §3).
 ## 1. Global: metadata, header, footer
 
 ### 1.1 `index.html` and per-page meta
-- **Default title:** `Global Swift Courier | Worldwide Express, Freight & Secure Cargo`
-- **Default description:** `Global Swift Courier moves express parcels, freight, vehicles and high-value cargo worldwide, with one tracking ID, live milestones and signed proof of delivery.`
-- **OG title:** `Global Swift Courier: GSC`
+- **Default title:** `Prime Freight Connect | Worldwide Express, Freight & Secure Cargo`
+- **Default description:** `Prime Freight Connect moves express parcels, freight, vehicles and high-value cargo worldwide, with one tracking ID, live milestones and signed proof of delivery.`
+- **OG title:** `Prime Freight Connect`
 - **OG description:** same as the default description. **OG image:** `/brand/og-image.jpg`
 
 | Page | `<title>` | Meta description |
 |---|---|---|
-| Home | Global Swift Courier \| Worldwide Express, Freight & Secure Cargo | (default) |
-| Track | Track a Shipment \| Global Swift Courier | Enter your 8-character Global Swift Courier tracking ID to see live milestones, location and delivery status. |
-| Services | Logistics Services \| Global Swift Courier | Priority express, scheduled air, ocean and road freight, vehicle shipping and secure high-value transport, worldwide. |
-| Quote | Get a Rate Quote \| Global Swift Courier | Tell us what you're moving and where. A logistics coordinator will send your rate. |
-| Ship | Book a Shipment \| Global Swift Courier | Book a pickup, build a multi-piece shipment and get your tracking ID in minutes. |
-| About | About Us \| Global Swift Courier | Who we are, how we work and why shippers around the world trust Global Swift Courier with cargo that matters. |
-| Locations | Global Network \| Global Swift Courier | The gateways and trade lanes that connect Global Swift Courier shipments across Europe, the Middle East, Asia, the Americas and Oceania. |
-| Help | Help Centre \| Global Swift Courier | Answers on tracking, booking, customs, documents and deliveries. |
-| Contact | Contact Us \| Global Swift Courier | Talk to a Global Swift Courier coordinator, any time zone, any day. |
-| Legal | Policies \| Global Swift Courier | Privacy, terms of service, shipping terms and accessibility. |
+| Home | Prime Freight Connect \| Worldwide Express, Freight & Secure Cargo | (default) |
+| Track | Track a Shipment \| Prime Freight Connect | Enter your 8-character Prime Freight Connect tracking ID to see live milestones, location and delivery status. |
+| Services | Logistics Services \| Prime Freight Connect | Priority express, scheduled air, ocean and road freight, vehicle shipping and secure high-value transport, worldwide. |
+| Quote | Get a Rate Quote \| Prime Freight Connect | Tell us what you're moving and where. A logistics coordinator will send your rate. |
+| Ship | Book a Shipment \| Prime Freight Connect | Book a pickup, build a multi-piece shipment and get your tracking ID in minutes. |
+| About | About Us \| Prime Freight Connect | Who we are, how we work and why shippers around the world trust Prime Freight Connect with cargo that matters. |
+| Locations | Global Network \| Prime Freight Connect | The gateways and trade lanes that connect Prime Freight Connect shipments across Europe, the Middle East, Asia, the Americas and Oceania. |
+| Help | Help Centre \| Prime Freight Connect | Answers on tracking, booking, customs, documents and deliveries. |
+| Contact | Contact Us \| Prime Freight Connect | Talk to a Prime Freight Connect coordinator, any time zone, any day. |
+| Legal | Policies \| Prime Freight Connect | Privacy, terms of service, shipping terms and accessibility. |
 
 ### 1.1a Page not found (404) (added 2026-10-12, **owner to confirm**)
 Shown for any address the site doesn't have (the server answers with status 404).
-- **`<title>`:** `Page Not Found | Global Swift Courier` · **Meta description:** (default), page is `noindex`
+- **`<title>`:** `Page Not Found | Prime Freight Connect` · **Meta description:** (default), page is `noindex`
 - **Eyebrow:** `Error 404`
 - **H1:** `Page not found`
 - **Sub:** `The page you're looking for doesn't exist or may have moved. Check the address, or use one of the links below.`
@@ -65,7 +65,7 @@ Shown for any address the site doesn't have (the server answers with status 404)
 - Mobile drawer footer: `Need help? {{EMAIL}}`
 
 ### 1.3 Footer
-**Brand block:** Global Swift Courier logo (white) + `GSC`
+**Brand block:** Prime Freight Connect logo (white) + `Prime Freight Connect`
 `Express, freight and secure cargo across borders, with one tracking ID and one accountable team from pickup to proof of delivery.`
 
 **Trust strip (4 items, replaces "Nationwide Coverage" and friends):**
@@ -76,11 +76,11 @@ Shown for any address the site doesn't have (the server answers with status 404)
 
 **Columns**
 - *Services:* Priority Express · Freight & Linehaul · Vehicle Shipping · Secure Vault · Get a Quote
-- *Company:* About Global Swift Courier · Global Network · Customer Reviews (§14) · Contact · Careers (hide until live)
+- *Company:* About Prime Freight Connect · Global Network · Customer Reviews (§14) · Contact · Careers (hide until live)
 - *Support:* Track a Shipment · Help Centre · Book a Shipment · Report an Issue
 - *Legal:* Privacy Policy · Terms of Service · Shipping Terms · Cookie Policy · Accessibility
 
-**Bottom line:** `© {year} Global Swift Courier. All rights reserved.` · `{{HQ_ADDRESS}}` (hidden if empty)
+**Bottom line:** `© {year} Prime Freight Connect. All rights reserved.` · `{{HQ_ADDRESS}}` (hidden if empty)
 **Social:** only show icons that have a real URL.
 
 ---
@@ -93,16 +93,16 @@ Shown for any address the site doesn't have (the server answers with status 404)
 - **Hero image:** `images/free-stock/hero-home.jpg` on web (`hero-home`), `images/free-stock/hero-home-mobile.jpg` on phones (`hero-home-mobile`, below 768px)
 - **Sub:** `Express parcels, freight, vehicles and high-value cargo, moved across borders by a team that answers, with one tracking ID from pickup to signed delivery.`
 - **Buttons:** `Get a Rate Quote` (primary) · `Track a Shipment` (ghost)
-- **Inline track field (if present):** placeholder `Enter tracking ID, e.g. GS7K2M9P`, button `Track`
+- **Inline track field (if present):** placeholder `Enter tracking ID, e.g. PF7K2M9P`, button `Track`
 - **Guarantee panel.** Title `OUR SERVICE PROMISE` (remove the "CERTIFIED" badge unless a real certification exists)
   1. **Agreed Delivery Windows.** You get a committed pickup and delivery window, and we tell you the moment anything changes.
   2. **Unbroken Chain of Custody.** Every hand-off is scanned, every high-value item is sealed, and every delivery is signed.
   3. **Real People, Every Time Zone.** A named coordinator follows your shipment and replies around the clock.
 - **Hotline line:** `Priority line: {{PHONE}}` (hidden if empty; fall back to `{{EMAIL}}`)
 
-### 2.2 Why shippers choose Global Swift Courier (3 floating cards)
-- **Eyebrow:** `WHY Global Swift Courier`
-- **H2:** `Why shippers around the world choose Global Swift Courier`
+### 2.2 Why shippers choose Prime Freight Connect (3 floating cards)
+- **Eyebrow:** `WHY Prime Freight Connect`
+- **H2:** `Why shippers around the world choose Prime Freight Connect`
 - **Intro:** `Global reach only matters if every shipment is handled like it's the only one. That's the standard we work to.`
 1. **Priority Express, Worldwide.** Door-to-door express for documents and parcels that can't wait. Booked in minutes, collected fast, cleared and delivered on an agreed window.
 2. **Scheduled Freight on Every Mode.** Air, ocean and road departures on fixed schedules. Consolidated or dedicated, with one booking, one tracking ID and one invoice.
@@ -110,21 +110,21 @@ Shown for any address the site doesn't have (the server answers with status 404)
 
 ### 2.3 How it works (4 steps; the connecting line animates, see MOTION §4)
 - **Eyebrow:** `HOW IT WORKS`
-- **H2:** `How Global Swift Courier moves your shipment`
+- **H2:** `How Prime Freight Connect moves your shipment`
 - **Intro:** `Four stages, one tracking ID, and full visibility from the first scan to the final signature.`
-1. **Book & Label.** Book online or with a coordinator. You get your 8-character Global Swift Courier tracking ID and a barcode label for every piece straight away.
+1. **Book & Label.** Book online or with a coordinator. You get your 8-character Prime Freight Connect tracking ID and a barcode label for every piece straight away.
 2. **Collect & Verify.** We collect from your door, weigh and scan every piece at the origin gateway, and prepare the export and customs documents.
 3. **Move Across Borders.** Your cargo travels on the fastest suitable lane: air, ocean or road. Customs clearance and each transfer are logged live.
 4. **Deliver & Sign.** Final-mile delivery to the door, with a signed digital proof of delivery sent to you the moment it lands.
-- **CTA strip under the steps** (reuses §3.6, owner approved 2026-09-28): `Ready to ship with Global Swift Courier? Get a rate in minutes, or talk to a coordinator about your lane.` · Buttons `Get a Quote` · `Contact Us`
+- **CTA strip under the steps** (reuses §3.6, owner approved 2026-09-28): `Ready to ship with Prime Freight Connect? Get a rate in minutes, or talk to a coordinator about your lane.` · Buttons `Get a Quote` · `Contact Us`
 
 ### 2.4 About strip
-- **Eyebrow:** `ABOUT Global Swift Courier`
+- **Eyebrow:** `ABOUT Prime Freight Connect`
 - **H2:** `We believe global shipping should feel local: visible, fast and dependable.`
-- **Body:** `Global Swift Courier was built for shippers who are tired of losing sight of their cargo the moment it leaves the building. We bring express, freight and secure transport under one roof, so one team owns your shipment from pickup to proof of delivery, wherever in the world it's going.`
+- **Body:** `Prime Freight Connect was built for shippers who are tired of losing sight of their cargo the moment it leaves the building. We bring express, freight and secure transport under one roof, so one team owns your shipment from pickup to proof of delivery, wherever in the world it's going.`
 - **Stat tiles (always three):** **24/7** "Global operations desk" · **1** "Tracking ID from start to finish" · **5** "Continents served" (from §2.7). When `{{YEAR_FOUNDED}}` is confirmed, "Years moving cargo" replaces "Continents served".
 - **Photo caption** (reuses §2.1, owner approved 2026-09-28): **Real People, Every Time Zone** · `A named coordinator follows your shipment`
-- **Link:** `More about Global Swift Courier →`
+- **Link:** `More about Prime Freight Connect →`
 
 ### 2.5 Services (4 image cards)
 - **Eyebrow:** `WHAT WE MOVE`
@@ -158,7 +158,7 @@ Shown for any address the site doesn't have (the server answers with status 404)
 2. **Committed Schedules.** Agreed windows, proactive updates and no silent delays.
 3. **Vetted Handlers.** Every driver, agent and handler in our chain is vetted and accountable.
 4. **Privacy by Design.** Public tracking masks names and addresses. Your data stays yours.
-5. **Compliance First.** Export, import and dangerous-goods rules are respected on every lane. *(Replace "Certified Quality Standards" unless Global Swift Courier holds a named certification; if it does, name it.)*
+5. **Compliance First.** Export, import and dangerous-goods rules are respected on every lane. *(Replace "Certified Quality Standards" unless Prime Freight Connect holds a named certification; if it does, name it.)*
 6. **Digital Documents.** Waybills, invoices and proof of delivery, available online at any time.
 7. **Piece-Level Barcodes.** Every carton carries its own scannable label, linked to one tracking ID.
 8. **24/7 Support.** A real coordinator, whatever the hour and wherever you are.
@@ -166,10 +166,10 @@ Shown for any address the site doesn't have (the server answers with status 404)
 ### 2.9 Barcode spotlight
 - **Eyebrow:** `SMART LABELS`
 - **H2:** `One label. Every checkpoint. Zero guesswork.`
-- **Body:** `Every Global Swift Courier piece carries a high-density Code 128 barcode linked to your tracking ID. Each scan, at collection, at the gateway, through customs and at the door, updates your tracking page instantly.`
+- **Body:** `Every Prime Freight Connect piece carries a high-density Code 128 barcode linked to your tracking ID. Each scan, at collection, at the gateway, through customs and at the door, updates your tracking page instantly.`
 - **Replace the invented metrics** with capability tiles: **8-character** "Tracking ID" · **Every piece** "Individually scanned" · **Live** "Milestone updates"
-- **Demo label header:** `GLOBAL SWIFT COURIER` with the Global Swift Courier mark (`/brand/mark.png`) on the right
-- **Demo label fields:** `ORIGIN: LOS (LAGOS)` · `DESTINATION: LHR (LONDON)` · `WEIGHT: 20.4 KG` · `SERVICE: PRIORITY EXPRESS` · barcode value `GS7K2M9P` · caption `TRACKING ID: GS7K2M9P`
+- **Demo label header:** `PRIME FREIGHT CONNECT` with the Prime Freight Connect mark (`/brand/mark.png`) on the right
+- **Demo label fields:** `ORIGIN: LOS (LAGOS)` · `DESTINATION: LHR (LONDON)` · `WEIGHT: 20.4 KG` · `SERVICE: PRIORITY EXPRESS` · barcode value `PF7K2M9P` · caption `TRACKING ID: PF7K2M9P`
 
 ### 2.10 Testimonials → "Our commitments" (until real testimonials exist)
 The current testimonials are invented people and companies, so they must not ship. **Option A (default):** replace the carousel with:
@@ -190,13 +190,13 @@ Remove the invented client logos. Replace with an icon row: **Air Freight · Oce
 - **Background:** `callback-banner` (3:1 crop of `images/free-stock/callback-banner.jpg`) under the dark overlay
 - **Fields:** Name · Phone (with country code) · Preferred time
 - **Button:** `Request a Callback`
-- **Success:** **Request received!** `A coordinator will call you shortly. Your reference is GS-TKT-######.`
+- **Success:** **Request received!** `A coordinator will call you shortly. Your reference is PF-TKT-######.`
 
 ### 2.13 FAQ (home, 5 items)
 - **Eyebrow / H2** (owner approved 2026-09-28): `COMMON QUESTIONS` · `Frequently Asked Questions`
-1. **Do I need an account to track a shipment?** No. Enter your 8-character tracking ID (for example GS7K2M9P) on the Track page and you'll see its status and milestones straight away. Personal details are masked for privacy.
+1. **Do I need an account to track a shipment?** No. Enter your 8-character tracking ID (for example PF7K2M9P) on the Track page and you'll see its status and milestones straight away. Personal details are masked for privacy.
 2. **How does live tracking work?** Every piece is scanned at each hand-off: collection, gateway, departure, arrival, customs and delivery. Between scans, we show your shipment's estimated position on its route.
-3. **Can I track a multi-piece shipment under one ID?** Yes. All pieces share one tracking ID, and each piece has its own label (for example GS7K2M9P-01, -02), so you can see every carton individually.
+3. **Can I track a multi-piece shipment under one ID?** Yes. All pieces share one tracking ID, and each piece has its own label (for example PF7K2M9P-01, -02), so you can see every carton individually.
 4. **Do you handle customs clearance?** Yes. We prepare the export and import documentation with you and manage clearance on your behalf. Duties and taxes are billed as agreed at booking.
 5. **Are my documents available online?** Yes. Your waybill, invoice and signed proof of delivery can be viewed and downloaded from your tracking page.
 
@@ -262,12 +262,12 @@ Remove the invented client logos. Replace with an icon row: **Air Freight · Oce
 4. **Enclosed Vehicle Care.** Soft-tie securing and enclosed transport for high-value vehicles.
 
 ### 3.5 Process strip
-- **H3:** `How every shipment moves through Global Swift Courier`
+- **H3:** `How every shipment moves through Prime Freight Connect`
 - Digital Booking & Labels → Gateway Scan → Linehaul & Border Crossing → Signed Proof of Delivery
 - *Intro and step text:* reuse §2.3 (intro `Four stages, one tracking ID, and full visibility from the first scan to the final signature.` and the four step bodies, in order).
 
 ### 3.6 CTA (also used on About)
-- **H2:** `Ready to ship with Global Swift Courier?`
+- **H2:** `Ready to ship with Prime Freight Connect?`
 - **Body:** `Get a rate in minutes, or talk to a coordinator about your lane.`
 - **Buttons:** `Get a Quote` · `Contact Us`
 
@@ -275,8 +275,8 @@ Remove the invented client logos. Replace with an icon row: **Air Freight · Oce
 
 ## 4. About page
 
-- **Hero eyebrow:** `ABOUT Global Swift Courier` · **H1:** `Moving what matters, with nothing hidden.`
-- **Sub:** `Global Swift Courier connects businesses and people to the world with express, freight and secure transport, and with the one thing logistics often forgets: accountability.`
+- **Hero eyebrow:** `ABOUT Prime Freight Connect` · **H1:** `Moving what matters, with nothing hidden.`
+- **Sub:** `Prime Freight Connect connects businesses and people to the world with express, freight and secure transport, and with the one thing logistics often forgets: accountability.`
 
 - **Hero image:** `about-hero` (12:5 crop of `images/free-stock/about-hero.jpg`). The credentials row shows only the admin "regulatory line" when it is set.
 
@@ -291,8 +291,8 @@ Remove the invented client logos. Replace with an icon row: **Air Freight · Oce
 
 **Our divisions:** the four services with their one-line summaries from §3.1. Eyebrow `DIVISIONS` · H2 `Our divisions`; each card lists the first three §3.1 highlights.
 
-**Our story.** **H2:** `How Global Swift Courier came to be`
-`Global Swift Courier started with a simple frustration: once cargo crossed a border, shippers lost sight of it. Calls went unanswered, updates arrived late, and nobody owned the problem. We built Global Swift Courier to fix that, joining express, freight and secure transport into one network, with one tracking ID and one team accountable from the first mile to the last.`
+**Our story.** **H2:** `How Prime Freight Connect came to be`
+`Prime Freight Connect started with a simple frustration: once cargo crossed a border, shippers lost sight of it. Calls went unanswered, updates arrived late, and nobody owned the problem. We built Prime Freight Connect to fix that, joining express, freight and secure transport into one network, with one tracking ID and one team accountable from the first mile to the last.`
 *(The owner should add real milestones, e.g. year founded, first lanes, first office. Don't invent a timeline.)*
 
 **Timeline cards** (only if the owner provides real dates; otherwise show them as capabilities without years):
@@ -303,7 +303,7 @@ Remove the invented client logos. Replace with an icon row: **Air Freight · Oce
 - *Section header while undated* (added 2026-09-28, owner to confirm): eyebrow `WHAT WE'VE BUILT` · H2 `Express, freight and secure transport under one roof` (from §2.4). Year badges appear per card only once real dates are supplied.
 
 **Compliance block.** **H3:** `Committed to safety and compliance`
-`We follow the export, import, security and dangerous-goods rules on every lane we operate, and we work only with vetted carriers and agents. Ask us for our compliance documents at any time.` *(Name specific licences only if Global Swift Courier holds them.)*
+`We follow the export, import, security and dangerous-goods rules on every lane we operate, and we work only with vetted carriers and agents. Ask us for our compliance documents at any time.` *(Name specific licences only if Prime Freight Connect holds them.)*
 Eyebrow `SAFETY & COMPLIANCE`. Badge tiles reuse §2.8: **Compliance First** · **Vetted Handlers** · **Privacy by Design** · **Digital Documents** (plus the admin regulatory line when set). Background: `callback-banner` photo under the dark overlay.
 
 **CTA:** as §3.6.
@@ -326,14 +326,14 @@ Eyebrow `SAFETY & COMPLIANCE`. Badge tiles reuse §2.8: **Compliance First** · 
 
 ### 6.1 Track page
 - **H1:** `Track your shipment`
-- **Sub:** `Enter your 8-character Global Swift Courier tracking ID to see where your shipment is right now.`
-- **Input placeholder:** `e.g. GS7K2M9P` · **Button:** `Track`
-- **Validation:** `Tracking IDs start with GS and are 8 characters long, e.g. GS7K2M9P.`
+- **Sub:** `Enter your 8-character Prime Freight Connect tracking ID to see where your shipment is right now.`
+- **Input placeholder:** `e.g. PF7K2M9P` · **Button:** `Track`
+- **Validation:** `Tracking IDs start with PF and are 8 characters long, e.g. PF7K2M9P.`
 - **Not found:** `We couldn't find a shipment with ID {id}. Check the characters and try again, or contact us and we'll look it up for you.`
 - **"Where to find your ID" (3 cards):**
   1. **Booking confirmation.** It's in the email or SMS we sent when your shipment was booked.
   2. **Waybill / label.** Printed at the top of your waybill and on every piece label.
-  3. **Your coordinator.** Any Global Swift Courier coordinator can find it from your name, reference or phone number.
+  3. **Your coordinator.** Any Prime Freight Connect coordinator can find it from your name, reference or phone number.
 - **Multi-track (if kept):** **Track several shipments** · `Enter up to 10 tracking IDs, one per line.`
 - **Help banner:** **Need help with an active shipment?** `Our operations desk is available 24/7.` → `Contact Support`
 
@@ -344,14 +344,14 @@ Rotating lines: `Locating your shipment…` · `Checking the latest scans…` ·
 - Status names: **Booked** · **Collected** · **At origin gateway** · **Departed** · **In transit** · **Arrived at destination gateway** · **Customs clearance** · **Out for delivery** · **Delivered** · **On hold** · **Delayed** · **Returning to sender**
 - Panels: **Shipment summary** · **Route** · **Journey timeline** · **Pieces** · **Documents** · **Need help?**
 - Mode labels on legs: `By air` · `By sea` · `By road`
-- Public facility for admin actions: `Global Swift Courier Operations Centre`
+- Public facility for admin actions: `Prime Freight Connect Operations Centre`
 - ETA line: `Estimated delivery: {date}, {window} ({local time zone})`
 - Delivered line: `Delivered {date} at {time}. Signed by {masked name}.`
 
 ### 6.4 Support modal
 - **H3:** `How can we help with this shipment?`
 - Fields: Tracking ID (pre-filled) · Issue type (Delay · Address change · Damage · Customs question · Other) · Message · Email
-- **Success:** `Ticket GS-TKT-###### opened for {tracking ID}. We'll reply to {email} shortly.`
+- **Success:** `Ticket PF-TKT-###### opened for {tracking ID}. We'll reply to {email} shortly.`
 - Also a **Name** field (the Messages inbox needs a name to reply to; owner approved 2026-09-29). Submit button: `Open ticket`.
 
 ### 6.5 Interface labels (owner approved 2026-09-29)
@@ -447,7 +447,7 @@ Shown only when the shipment has a payment request. Hidden completely when the r
 - **What happens next:** 1. A coordinator reviews your lane and cargo. 2. You receive your rate by email with a secure quote link. 3. Accept it online and we'll book your collection.
 
 ### 7.2 Public Quote Result
-- **H1:** `Your Global Swift Courier quote` · Labels: Quote reference · Valid until · Route · Service · Estimated transit · Charges breakdown · Total
+- **H1:** `Your Prime Freight Connect quote` · Labels: Quote reference · Valid until · Route · Service · Estimated transit · Charges breakdown · Total
 - Footer line: `{{DOMAIN}} · Secure quote link`
 - Buttons: `Accept & Book` · `Download PDF` · `Ask a question`
 
@@ -463,7 +463,7 @@ Reused where possible: service names and summaries (§3.1), add-ons (§3.4), sta
 - **Quote form:** sections `1. Route` (`From` / `To`) · `2. Cargo` · `3. Service` · `4. Your details`; fields `Pieces` · `Weight` · `Declared value` · `Dimensions` · `Contents` · `Service` · `Transport mode` · `Special instructions` · `Name` · `Company` · `Email` · `Phone`; submit `Request a Quote` (§8.1 quick link).
 - **Quote success:** `Quote reference {ref}` · `What happens next` · buttons `View your quote` · `Request another quote`.
 - **Quote Result:** status names `In review` · `Ready` · `Accepted` · `Booked` · `Declined` · `Expired`; while in review: `Quote request received` + the §7.1 next steps; charge lines `Transport ({route})` · `Oversize handling` · `Special handling` (only lines the coordinator filled in); after accepting: `Quote accepted` · `We'll book your collection.` (from §7.1 step 3) or `Tracking ID {ID}` once booked; `Copy reference`; side cards `Your details` · `24/7 Operations Desk`. "Download PDF" opens the browser's print dialog (Save as PDF).
-- **Ship page:** collection choice `Book a Collection` (§8.1) · `Drop-off at a Global Swift Courier gateway` · `Collection time`; field labels `Sender name` · `Recipient name` · `Phone` · `Street address` · `Company` · `Delivery instructions` · `Contents`; buttons `Continue` · `Back` · `Add a piece` · `Book shipment` · `Print labels` · `Copy tracking ID` · `Book another shipment`.
+- **Ship page:** collection choice `Book a Collection` (§8.1) · `Drop-off at a Prime Freight Connect gateway` · `Collection time`; field labels `Sender name` · `Recipient name` · `Phone` · `Street address` · `Company` · `Delivery instructions` · `Contents`; buttons `Continue` · `Back` · `Add a piece` · `Book shipment` · `Print labels` · `Copy tracking ID` · `Book another shipment`.
 - **Ship summary note:** `Your coordinator confirms the rate before collection.`
 
 ---
@@ -478,7 +478,7 @@ Reused where possible: service names and summaries (§3.1), add-ons (§3.4), sta
 
 ### 8.2 Help: knowledge base (heading `Answers to common questions`)
 **Tracking**
-- *Where do I find my tracking ID?* On your booking confirmation, at the top of your waybill and on every piece label. It's 8 characters and starts with GS (e.g. GS7K2M9P).
+- *Where do I find my tracking ID?* On your booking confirmation, at the top of your waybill and on every piece label. It's 8 characters and starts with PF (e.g. PF7K2M9P).
 - *Why hasn't my tracking updated?* Updates appear at each scan. On long air or ocean legs there can be several hours between scans. The estimated position keeps moving in the meantime.
 - *How do multi-piece shipments work?* All pieces share one tracking ID. Each piece has its own label ending in -01, -02 and so on.
 
@@ -497,11 +497,11 @@ Reused where possible: service names and summaries (§3.1), add-ons (§3.4), sta
 - *What if my shipment is damaged?* Tell us within 7 days of delivery, with photos [confirm the period]. We'll open a claim and keep you updated.
 
 ### 8.3 Contact page
-- **H1:** `Talk to Global Swift Courier`
+- **H1:** `Talk to Prime Freight Connect`
 - **Sub:** `Questions, quotes or a shipment that needs attention: a real coordinator will get back to you.`
 - **Channels:** Email `{{EMAIL}}` · Phone `{{PHONE}}` · WhatsApp `{{WHATSAPP}}` · Head office `{{HQ_ADDRESS}}` (hide any that are empty)
 - **Form title:** `Send us a message`. Fields: Name · Email · Phone (optional) · Topic (Quote · Active shipment · Billing · Partnership · Other) · Tracking ID (optional) · Message
-- **Success:** **Message received.** `Your reference is GS-TKT-######. We'll reply to {email} as soon as possible.`
+- **Success:** **Message received.** `Your reference is PF-TKT-######. We'll reply to {email} as soon as possible.`
 - **24/7 card:** **24/7 Operations Desk.** `For active shipments, include your tracking ID for the fastest help.` (Say "Average response under 30 minutes" only if confirmed.)
 - **FAQ block heading:** `Quick answers` (reuse 3–4 items from §8.2)
 
@@ -513,7 +513,7 @@ Reused where possible: service names and summaries (§3.1), add-ons (§3.4), sta
 
 ## 9. Global gateway list (owner to confirm or edit before Phase 2)
 
-Presented as "gateways we serve". Don't describe them as Global Swift Courier-owned facilities unless they are.
+Presented as "gateways we serve". Don't describe them as Prime Freight Connect-owned facilities unless they are.
 
 | Code | Gateway | Country | ISO | Lat | Lng | Time zone | Modes |
 |---|---|---|---|---|---|---|---|
@@ -541,25 +541,25 @@ Presented as "gateways we serve". Don't describe them as Global Swift Courier-ow
 ---
 
 ## 10. Admin console strings
-- Login: white logo above the card · **Global Swift Courier Operations Console** · `Sign in to manage shipments, tracking and documents.` · Button `Sign in` · Error `Incorrect password. Please try again.`
+- Login: white logo above the card · **Prime Freight Connect Operations Console** · `Sign in to manage shipments, tracking and documents.` · Button `Sign in` · Error `Incorrect password. Please try again.`
 - *Added 2026-10-12 (owner request):* Settings → Company & Carrier Identity shows a read-only field `Admin console address` with `{{ADMIN_URL}}` and the hint `Bookmark this address. It isn't linked from the public site.`
 - Sidebar brand: logo + `Operations Console`
 - Role label: `Administrator` (replaces "Super Admin" in the UI)
-- Default intake sender: `Global Swift Courier Intake Desk`
-- Settings defaults: company `Global Swift Courier`, email `{{EMAIL}}`, phone `{{PHONE}}`, address `{{HQ_ADDRESS}}`, currency `USD` (editable)
+- Default intake sender: `Prime Freight Connect Intake Desk`
+- Settings defaults: company `Prime Freight Connect`, email `{{EMAIL}}`, phone `{{PHONE}}`, address `{{HQ_ADDRESS}}`, currency `USD` (editable)
 - *Added 2026-09-29 with 3.13 (owner to confirm):* login field placeholder `Password`, busy state `Signing in…`; the operator card and profile menu show `Administrator` · `Operations Console` (replacing "Terminal Dispatcher #01" / "Root Dispatch"); menu links `Settings` · `Document Center`.
 
 ## 11. Generated documents (waybill, BOL, invoice, POD, seal label)
-- Header: logo + `Global Swift Courier` + `{{HQ_ADDRESS}} · {{EMAIL}} · {{DOMAIN}}`
+- Header: logo + `Prime Freight Connect` + `{{HQ_ADDRESS}} · {{EMAIL}} · {{DOMAIN}}`
 - Title labels: `Air Waybill / House Waybill` (air), `Bill of Lading` (ocean/road), `Commercial Invoice`, `Proof of Delivery`, `Security Seal Record`
-- ID line: `Tracking ID / Waybill No.: GS7K2M9P`
-- Pouch line: `Global Swift Courier Tamper-Evident Document Pouch · Seal No. GS-SL-######`
-- Footer: `This document was generated by Global Swift Courier. Carriage is subject to Global Swift Courier's Shipping Terms at {{DOMAIN}}/#/legal.`
-- *Added 2026-09-29 with 3.12 (owner to confirm):* the Document Center also produces three types not named above, titled `Shipping Label`, `Shipment Receipt` and `Certificate of Cargo Insurance`. Charge lines: `Transport` · `Oversize handling` · `Special handling`, totals `TOTAL DUE` / `TOTAL PAID`. Insurance certificate text: `The cargo described below is insured by {insurer} under policy {policy no.}, subject to that policy's terms, conditions and exclusions.` and claims line `Tell Global Swift Courier about any loss or damage within 7 days of delivery, quoting the tracking ID above, with photos and proof of value.` (7 days: same [confirm] as Help §8.2). **Proof of Delivery** and **Security Seal Record** have no document type yet (see tracker Blocked).
+- ID line: `Tracking ID / Waybill No.: PF7K2M9P`
+- Pouch line: `Prime Freight Connect Tamper-Evident Document Pouch · Seal No. PF-SL-######`
+- Footer: `This document was generated by Prime Freight Connect. Carriage is subject to Prime Freight Connect's Shipping Terms at {{DOMAIN}}/#/legal.`
+- *Added 2026-09-29 with 3.12 (owner to confirm):* the Document Center also produces three types not named above, titled `Shipping Label`, `Shipment Receipt` and `Certificate of Cargo Insurance`. Charge lines: `Transport` · `Oversize handling` · `Special handling`, totals `TOTAL DUE` / `TOTAL PAID`. Insurance certificate text: `The cargo described below is insured by {insurer} under policy {policy no.}, subject to that policy's terms, conditions and exclusions.` and claims line `Tell Prime Freight Connect about any loss or damage within 7 days of delivery, quoting the tracking ID above, with photos and proof of value.` (7 days: same [confirm] as Help §8.2). **Proof of Delivery** and **Security Seal Record** have no document type yet (see tracker Blocked).
 
 ## 12. Image alt text
 Approved 2026-09-26; photos replaced with free stock 2026-10-02 (sources and photographers in `images/free-stock/SOURCES.md`). Files are generated into `Public/images/site/` by `scripts/optimize-images.mjs`.
-No photo shows the Global Swift Courier name or any other company's branding, so the alt text describes only what is in the picture. Each page uses its own photos (Track Result reuses the Track header photo on purpose).
+No photo shows the Prime Freight Connect name or any other company's branding, so the alt text describes only what is in the picture. Each page uses its own photos (Track Result reuses the Track header photo on purpose).
 
 | Image (slot) | Source | Alt |
 |---|---|---|
@@ -585,7 +585,7 @@ No photo shows the Global Swift Courier name or any other company's branding, so
 | contact-team | images/free-stock/contact-team.jpg | Smiling warehouse team member holding a clipboard beside parcel shelves (slot kept; not placed on a page yet) |
 | ship-hero | images/free-stock/ship-hero.jpg (CSS background, `ShipPage.css`) | (decorative background behind the Ship hero text) |
 | quote-result-hero | images/free-stock/quote-result-hero.jpg (CSS background, `PublicQuoteResultPage.css`) | (decorative background behind the quote result header) |
-| og-image | images/Global Swift Courier Logo.png (white logo on Ink) | (social preview, no alt needed) |
+| og-image | images/Prime Freight Connect Logo.png (white logo on Ink) | (social preview, no alt needed) |
 
 `hero-globe-fallback` is produced in Prompt 24 from the 3D globe.
 
@@ -599,11 +599,11 @@ Tabs: **Privacy Policy · Terms of Service · Shipping Terms · Cookie Policy ·
 - **Accessibility:** commitment to WCAG 2.2 AA · reduced-motion support · how to report a barrier ({{EMAIL}}).
 
 ### 13.1 Draft text (added 2026-09-29 with 3.11, **lawyer review required**)
-The text below is rendered from `src/data/legalDocs.ts`; change both together. Page H1: `Legal`. Each tab shows `Last updated: 29 September 2026`. The Head-office sentence is left out while {{HQ_ADDRESS}} is empty. {{JURISDICTION}} is not shown: the governing-law clause names "the country in which Global Swift Courier is registered" until it is confirmed (TODO in the code). Differences from the outline above: no analytics are installed, so Privacy and Cookies say so; Cookies also lists the browser-storage keys and the third-party services the pages load.
+The text below is rendered from `src/data/legalDocs.ts`; change both together. Page H1: `Legal`. Each tab shows `Last updated: 29 September 2026`. The Head-office sentence is left out while {{HQ_ADDRESS}} is empty. {{JURISDICTION}} is not shown: the governing-law clause names "the country in which Prime Freight Connect is registered" until it is confirmed (TODO in the code). Differences from the outline above: no analytics are installed, so Privacy and Cookies say so; Cookies also lists the browser-storage keys and the third-party services the pages load.
 
 **Privacy Policy**
 1. *Who we are.*
-   Global Swift Courier ("we") runs this website and carries the shipments booked through it. Our head office is at {{HQ_ADDRESS}}. For anything about your personal data, write to {{EMAIL}}.
+   Prime Freight Connect ("we") runs this website and carries the shipments booked through it. Our head office is at {{HQ_ADDRESS}}. For anything about your personal data, write to {{EMAIL}}.
 2. *What we collect.*
    - Sender and recipient details you give us when you book or ask for a quote: names, company, phone numbers, email and delivery addresses.
    - Shipment data: contents, weights, sizes, declared value, and the scans and events recorded as the shipment moves.
@@ -642,7 +642,7 @@ The text below is rendered from `src/data/legalDocs.ts`; change both together. P
 6. *Changes to these terms.*
    We may update these terms. The date at the top of this page shows the current version.
 7. *Governing law.*
-   These terms are governed by the laws of the country in which Global Swift Courier is registered. Nothing in them takes away rights you have under the consumer law of the country where you live.
+   These terms are governed by the laws of the country in which Prime Freight Connect is registered. Nothing in them takes away rights you have under the consumer law of the country where you live.
 
 **Shipping Terms**
 1. *Booking and acceptance.*
@@ -668,7 +668,7 @@ The text below is rendered from `src/data/legalDocs.ts`; change both together. P
 
 **Cookie Policy**
 1. *Cookies we use.*
-   We use one essential cookie, ngf.sid. It keeps Global Swift Courier staff signed in to our operations console for up to 12 hours. It is not set for visitors to the public website.
+   We use one essential cookie, ngf.sid. It keeps Prime Freight Connect staff signed in to our operations console for up to 12 hours. It is not set for visitors to the public website.
    We do not use analytics or advertising cookies. If we add analytics, we will update this page and ask for your consent where the law requires it.
 2. *Choices saved in your browser.*
    Some pages remember a few choices in your browser's local storage. This data stays on your device and is not sent to us:
@@ -747,7 +747,7 @@ star markup: search engines don't show stars for reviews a business hosts about 
 - Button `Submit review` · busy `Submitting…`
 - Errors: `Please choose a star rating.` · `Please add a title.` · `Your review needs at least 40 characters.` · `Please enter your name.` · `Please enter a valid email address.` · `Please choose your country.` · `Please confirm the statement above.` · `The date of experience can't be in the future.` · `Tracking IDs are 8 characters and start with {{TRACKING_PREFIX}}, e.g. {{TRACKING_ID_EXAMPLE}}.` · rate limit `Too many reviews from this connection. Please try again later.`
 - Success: `Thank you for your review` · `Your review {reference} is with our team. Once it's approved, it will appear on this page.` · buttons `Back to reviews` · `Track a shipment`
-- Reference: `GS-REV-######` (BRAND_GUIDE §7)
+- Reference: `PF-REV-######` (BRAND_GUIDE §7)
 
 ### 14.6 Admin console: Reviews
 - Sidebar `Reviews` (badge `{n} NEW` for pending) · description `Approve customer reviews before they appear on the public site.`

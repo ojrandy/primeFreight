@@ -19,7 +19,7 @@ const valid = {
   countryCode: 'ng',
   service: 'priority express courier',
   experienceDate: '2026-12-01',
-  trackingNumber: 'gs 7k2-m9p',
+  trackingNumber: 'pf 7k2-m9p',
   consent: true,
 };
 
@@ -38,7 +38,7 @@ test('validateReviewSubmission: accepts and normalises a valid review', () => {
   assert.equal(r.value.displayName, 'Amara O.');
   assert.equal(r.value.countryCode, 'NG');
   assert.equal(r.value.service, 'Priority Express Courier');
-  assert.equal(r.value.trackingNumber, 'GS7K2M9P');
+  assert.equal(r.value.trackingNumber, 'PF7K2M9P');
 });
 
 test('validateReviewSubmission: optional fields may be empty', () => {

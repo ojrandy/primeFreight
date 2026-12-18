@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DOCUMENT CENTER VIEW CSS (Global Swift Courier Admin)
+   DOCUMENT CENTER VIEW CSS (Prime Freight Connect Admin)
    Clean, modern, light-mode logistics document vault.
    ========================================================================== */
 
@@ -11,8 +11,9 @@
 }
 
 .doc-preview-logo-img {
-  height: 76px;
-  max-width: 280px;
+  height: auto;
+  width: 300px;
+  max-width: 100%;
   object-fit: contain;
   display: block;
 }
@@ -908,8 +909,9 @@
 }
 
 .doc-preview-logo-img {
-  height: 72px;
-  max-width: 320px;
+  height: auto;
+  width: 320px;
+  max-width: 100%;
   object-fit: contain;
   display: block;
 }

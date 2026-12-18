@@ -294,3 +294,11 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 - Some `'New York'` and `'August 24, 2026'` fallback defaults remain in the server insert path (`server/routes/shipments.ts`) for bodies that omit them.
 - Schema columns (`*_state`, `*_zip`, `*_lbs`) are U.S.-shaped. They stay (rule 10); the worldwide work maps onto them.
 - `CreateShipmentView.tsx` (≈4,000 lines) and `DocumentCenterView.tsx` (≈2,000 lines): edit surgically.
+
+## Rebrand to Prime Freight Connect (2026-12-18)
+
+- [x] Name, domain (primefreightconnect.com), email, tagline, logo, favicons, social image, metadata and docs.
+- [x] Tracking and reference prefix `GS` → `PF`; database file `primefreightconnect.db`. Colours and photos unchanged.
+
+**Needs owner:** a GitHub repository for this brand (`origin` still points at the old one); a Smartsupp key for this brand
+(`SMARTSUPP_KEY` is still the old account); the info@ mailbox and DNS; phone, WhatsApp and HQ address.

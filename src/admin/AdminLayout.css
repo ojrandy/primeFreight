@@ -63,9 +63,9 @@
 }
 
 .admin-brand-logo {
-  height: 50px;
-  width: auto;
-  max-width: 200px;
+  height: auto;
+  width: 210px;
+  max-width: 100%;
   object-fit: contain;
   object-position: left;
   display: block;

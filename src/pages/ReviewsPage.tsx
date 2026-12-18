@@ -149,7 +149,7 @@ const ReviewCard: React.FC<{ review: PublicReview; index: number }> = ({ review,
       {review.reply && (
         <div className="rv-reply">
           <div className="rv-reply-head">
-            <img src={LOGO_WEB} alt="" width={386} height={104} className="rv-reply-logo" loading="lazy" />
+            <img src={LOGO_WEB} alt="" width={702} height={104} className="rv-reply-logo" loading="lazy" />
             <div>
               <strong>Reply from {COMPANY}</strong>
               <time dateTime={review.reply.at}>{formatDay(review.reply.at)}</time>

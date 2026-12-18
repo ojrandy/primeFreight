@@ -4,13 +4,13 @@
 // Contact values left as '' are not known yet. UI that would show them must hide itself
 // (see useCompanyContact). Never fill these with made-up numbers or addresses.
 
-export const COMPANY = 'Global Swift Courier';
-export const COMPANY_SHORT = 'Global Swift Courier';
-export const LEGAL_NAME = 'Global Swift Courier';
-export const TAGLINE = 'GSC';
+export const COMPANY = 'Prime Freight Connect';
+export const COMPANY_SHORT = 'Prime Freight Connect';
+export const LEGAL_NAME = 'Prime Freight Connect';
+export const TAGLINE = 'Prime Freight Connect';
 
-export const EMAIL = 'info@globalswiftcourier.com';
-export const DOMAIN = 'globalswiftcourier.com';
+export const EMAIL = 'info@primefreightconnect.com';
+export const DOMAIN = 'primefreightconnect.com';
 export const SITE_URL = `https://${DOMAIN}`;
 
 // Logo files in Public/brand (BRAND_GUIDE §6). Full colour on light surfaces, white on Ink.
@@ -21,7 +21,7 @@ export const LOGO_ALT = COMPANY;
 // The full-size PNGs above stay for the PDFs and the admin console.
 export const LOGO_WEB = '/brand/logo-web.webp';
 export const LOGO_WHITE_WEB = '/brand/logo-white-web.webp';
-export const LOGO_WEB_WIDTH = 386;
+export const LOGO_WEB_WIDTH = 702;
 export const LOGO_WEB_HEIGHT = 104;
 
 // The admin console lives at this path on the main domain, served by the same app and API
@@ -49,12 +49,12 @@ export const OPERATIONS_CENTRE = `${COMPANY_SHORT} Operations Centre`;
 export const INTAKE_DESK = `${COMPANY_SHORT} Intake Desk`;
 
 // Tracking ID = prefix + 6 characters, 8 total (BRAND_GUIDE §7).
-export const TRACKING_PREFIX = 'GS';
+export const TRACKING_PREFIX = 'PF';
 // Example ID for placeholders and help text.
 export const TRACKING_ID_EXAMPLE = `${TRACKING_PREFIX}7K2M9P`;
 
-// Non-tracking references (tickets, invoices, seals) start with this, e.g. GS-TKT-123456.
-export const REFERENCE_PREFIX = 'GS';
+// Non-tracking references (tickets, invoices, seals) start with this, e.g. PF-TKT-123456.
+export const REFERENCE_PREFIX = 'PF';
 
 // TBD: supplied by the owner.
 export const PHONE = '';

@@ -72,6 +72,6 @@ export const SOCIAL = {
 // Smartsupp live chat widget key (public: it ships in the page). Loaded on the public site only by
 // src/services/liveChat.ts. Set to '' to turn the chat off, and remove the provider from the privacy
 // policy's "Other services" (legalDocs.ts, CONTENT §13) if you do.
-export const SMARTSUPP_KEY = '11ebdbae218e7c82482048eee870fa3af9d00206';
+export const SMARTSUPP_KEY = '884ff66d32ecf82c3d7d184270bb87226c975981';
 
 export type SocialNetwork = keyof typeof SOCIAL;

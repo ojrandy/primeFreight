@@ -59,7 +59,7 @@ export const QuoteRequestsView: React.FC = () => {
   // Pricing Form State (Ultra-Simple Single Amount)
   const [finalPrice, setFinalPrice] = useState<number>(350);
   const [validUntilDate, setValidUntilDate] = useState<string>(computeDefaultValidUntil());
-  const [internalNotes, setInternalNotes] = useState<string>('Oversized automotive part. Confirm packaging before shipment creation.');
+  const [internalNotes, setInternalNotes] = useState<string>('');
 
   // Modal States
   const [showPublishConfirmModal, setShowPublishConfirmModal] = useState(false);
@@ -622,14 +622,13 @@ export const QuoteRequestsView: React.FC = () => {
                   filteredQuotes.map(quote => (
                     <tr
                       key={quote.id}
-                      className={`quote-row-item ${quote.id === 'QR-2026-00124' ? 'flagship-row' : ''}`}
+                      className={`quote-row-item`}
                       onClick={() => handleSelectQuote(quote)}
                     >
                       {/* Quote ID */}
                       <td>
                         <div className="id-cell">
                           <strong className="quote-id-txt font-mono">{quote.id}</strong>
-                          {quote.id === 'QR-2026-00124' && <span className="flagship-pill">SAMPLE</span>}
                         </div>
                       </td>
 

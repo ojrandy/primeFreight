@@ -91,38 +91,33 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
   const [transportModeChoice, setTransportModeChoice] = useState<'Auto' | TransportMode>('Auto');
   const units = useUnitLabels();
   const money = useCurrency();
-  const [customerRef, setCustomerRef] = useState('PO-45821');
-  const [invoiceRef, setInvoiceRef] = useState('INV-2026-892');
-  const [internalRef, setInternalRef] = useState('INT-CORP-01');
-  const [shipmentDescription, setShipmentDescription] = useState('Generator spare parts');
+  const [customerRef, setCustomerRef] = useState('');
+  const [invoiceRef, setInvoiceRef] = useState('');
+  const [internalRef, setInternalRef] = useState('');
+  const [shipmentDescription, setShipmentDescription] = useState('');
 
   // ----------------------------------------------------
   // VEHICLE CARGO SPECIFIC STATE (When shipmentType === 'Vehicle')
   // ----------------------------------------------------
-  const [vehMake, setVehMake] = useState('Toyota');
-  const [vehModel, setVehModel] = useState('Land Cruiser');
-  const [vehYear, setVehYear] = useState('2024');
+  const [vehMake, setVehMake] = useState('');
+  const [vehModel, setVehModel] = useState('');
+  const [vehYear, setVehYear] = useState('');
   const [vehVin, setVehVin] = useState('');
-  const [vehColor, setVehColor] = useState('White');
+  const [vehColor, setVehColor] = useState('');
   const [vehBodyType, setVehBodyType] = useState('SUV / Crossover');
   const [vehOperable, setVehOperable] = useState(true);
   const [vehCondition, setVehCondition] = useState('Good');
-  const [vehPlate, setVehPlate] = useState('7XYZ892 (NY)');
-  const [vehTitleNumber, setVehTitleNumber] = useState('TITLE-NY-90214');
+  const [vehPlate, setVehPlate] = useState('');
+  const [vehTitleNumber, setVehTitleNumber] = useState('');
   const [vehWeightLbs, setVehWeightLbs] = useState('5490');
   const [vehLengthIn, setVehLengthIn] = useState('195');
   const [vehWidthIn, setVehWidthIn] = useState('78');
   const [vehHeightIn, setVehHeightIn] = useState('75');
 
   // Vehicle Condition Checklist
-  const [damageChecklist, setDamageChecklist] = useState<string[]>(['No major visible damage']);
-  const [inspectionNotes, setInspectionNotes] = useState('Minor 1-inch cosmetic clearcoat mark on rear tailgate. All factory glass intact.');
-  const [itemsReceived, setItemsReceived] = useState<string[]>([
-    'Vehicle',
-    'Primary Key',
-    'Title Document',
-    'Registration'
-  ]);
+  const [damageChecklist, setDamageChecklist] = useState<string[]>([]);
+  const [inspectionNotes, setInspectionNotes] = useState('');
+  const [itemsReceived, setItemsReceived] = useState<string[]>([]);
   // ----------------------------------------------------
   // PALLET CARGO SPECIFIC STATE (When shipmentType === 'Pallet')
   // ----------------------------------------------------
@@ -132,12 +127,7 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
   const [palletHeightIn, setPalletHeightIn] = useState<number>(54);
   const [palletStackable, setPalletStackable] = useState<boolean>(false);
   const [palletForkliftAccess, setPalletForkliftAccess] = useState('4-Way Forklift Entry');
-  const [palletSecuringChecks, setPalletSecuringChecks] = useState<string[]>([
-    'Heat-Treated (ISPM-15 Certified)',
-    'Heavy Gauge Stretch-Wrapped',
-    'Steel Banded / Strapped',
-    'Corner Edge Protectors'
-  ]);
+  const [palletSecuringChecks, setPalletSecuringChecks] = useState<string[]>([]);
 
   const handleTogglePalletCheck = (check: string) => {
     setPalletSecuringChecks(prev =>
@@ -148,11 +138,11 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
   // ----------------------------------------------------
   // CONTAINER CARGO SPECIFIC STATE (When shipmentType === 'Container')
   // ----------------------------------------------------
-  const [containerNumber, setContainerNumber] = useState('MSCU-749102-3');
+  const [containerNumber, setContainerNumber] = useState('');
   const [containerIsoSize, setContainerIsoSize] = useState('40ft High-Cube (40HC)');
-  const [containerBoltSeal, setContainerBoltSeal] = useState('HSS-NY-984021');
-  const [containerChassisNumber, setContainerChassisNumber] = useState('CHAS-8812 (Tri-axle)');
-  const [containerTerminal, setContainerTerminal] = useState('Port of New York / Newark Container Terminal (PNCT)');
+  const [containerBoltSeal, setContainerBoltSeal] = useState('');
+  const [containerChassisNumber, setContainerChassisNumber] = useState('');
+  const [containerTerminal, setContainerTerminal] = useState('');
   const [containerVgmWeight, setContainerVgmWeight] = useState('48200');
   const [containerTemperature, setContainerTemperature] = useState('Ambient / Dry Cargo');
   const [containerCustomsStatus, setContainerCustomsStatus] = useState('Pre-Cleared / Manifest Approved');
@@ -161,7 +151,7 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
   // HEAVY FREIGHT SPECIFIC STATE (When shipmentType === 'Freight')
   // ----------------------------------------------------
   const [freightClass, setFreightClass] = useState('Class 70');
-  const [freightNmfcCode, setFreightNmfcCode] = useState('NMFC 18260-Sub 2');
+  const [freightNmfcCode, setFreightNmfcCode] = useState('');
   const [freightLoadingMethod, setFreightLoadingMethod] = useState('Standard Raised Commercial Loading Dock');
   const [freightLiftgatePickup, setFreightLiftgatePickup] = useState(false);
   const [freightLiftgateDelivery, setFreightLiftgateDelivery] = useState(true);
@@ -177,20 +167,20 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
   const [docSealNumber, setDocSealNumber] = useState(() => generateReference('seal'));
   const [docDirectSignOnly, setDocDirectSignOnly] = useState(true);
   const [docUrgentDeadline, setDocUrgentDeadline] = useState('By 10:30 AM Next Business Day');
-  const [docFilingCourtRef, setDocFilingCourtRef] = useState('CASE-2026-NY-4481');
-  const [docContentsDescription, setDocContentsDescription] = useState('Executed Commercial Vehicle Titles & Sales Contracts (35 Pages)');
+  const [docFilingCourtRef, setDocFilingCourtRef] = useState('');
+  const [docContentsDescription, setDocContentsDescription] = useState('');
 
   // ----------------------------------------------------
   // PETS & LIVE ANIMAL SPECIFIC STATE (When shipmentType === 'Pets')
   // ----------------------------------------------------
-  const [petName, setPetName] = useState('Barnaby');
+  const [petName, setPetName] = useState('');
   const [petSpecies, setPetSpecies] = useState('Canine (Dog)');
-  const [petBreed, setPetBreed] = useState('Golden Retriever');
-  const [petAge, setPetAge] = useState('3 Years');
+  const [petBreed, setPetBreed] = useState('');
+  const [petAge, setPetAge] = useState('');
   const [petGender, setPetGender] = useState('Male (Neutered)');
   const [petWeightLbs, setPetWeightLbs] = useState<number>(68);
-  const [petMicrochip, setPetMicrochip] = useState('985141002849102');
-  const [petCollarTag, setPetCollarTag] = useState('Barnaby • (212) 555-0199');
+  const [petMicrochip, setPetMicrochip] = useState('');
+  const [petCollarTag, setPetCollarTag] = useState('');
 
   // Travel Crate & IATA LAR Compliance
   const [petCrateType, setPetCrateType] = useState('IATA LAR Certified Series 400 (Large Rigid Kennel - 36×25×27 in)');
@@ -201,23 +191,17 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
   const [petIsBrachycephalic, setPetIsBrachycephalic] = useState<boolean>(false);
 
   // Veterinary & Health Certificates
-  const [petHealthCertNumber, setPetHealthCertNumber] = useState('CVI-NY-2026-88194');
-  const [petRabiesTag, setPetRabiesTag] = useState('RAB-2027-11-04 (NY Dept of Health)');
-  const [petVetClinic, setPetVetClinic] = useState('Manhattan Animal Health Hospital');
-  const [petVetPhone, setPetVetPhone] = useState('(212) 555-0149');
+  const [petHealthCertNumber, setPetHealthCertNumber] = useState('');
+  const [petRabiesTag, setPetRabiesTag] = useState('');
+  const [petVetClinic, setPetVetClinic] = useState('');
+  const [petVetPhone, setPetVetPhone] = useState('');
   const [petAcclimationCert, setPetAcclimationCert] = useState<boolean>(true);
 
   // Care & Welfare Directives
-  const [petLastFed, setPetLastFed] = useState('4 Hours Prior to Tender (Light Meal)');
-  const [petWaterProtocol, setPetWaterProtocol] = useState('Fresh spring water refreshed at every terminal transfer waypoint');
-  const [petSpecialInstructions, setPetSpecialInstructions] = useState('Gentle handling; favorite comfort blanket inside crate. No sedation per AVMA protocol.');
-  const [petCareDirectives, setPetCareDirectives] = useState<string[]>([
-    'Dual Door-Accessible Food/Water Dishes Attached',
-    'IATA Live Animals (AVI) Green Label Affixed',
-    'Active Climate Control 68°F-74°F Hold Guaranteed',
-    'Absorbent Bedding Layer Pre-Installed',
-    'Emergency 24/7 Vet On-Call Authorized'
-  ]);
+  const [petLastFed, setPetLastFed] = useState('');
+  const [petWaterProtocol, setPetWaterProtocol] = useState('');
+  const [petSpecialInstructions, setPetSpecialInstructions] = useState('');
+  const [petCareDirectives, setPetCareDirectives] = useState<string[]>([]);
 
   const handleTogglePetDirective = (directive: string) => {
     setPetCareDirectives(prev =>
@@ -275,7 +259,7 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
       length: 72,
       width: 24,
       height: 18,
-      description: 'Generator spare parts (factory packed)'
+      description: ''
     }
   ]);
 
@@ -283,7 +267,7 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
   // STEP 4: Route & Intake Location
   // ----------------------------------------------------
   const [initialLocationMode, setInitialLocationMode] = useState<'NOT_RECEIVED' | 'ORIGIN' | 'CUSTOM'>('ORIGIN');
-  const [customInitialLocation, setCustomInitialLocation] = useState('New York Gateway Facility');
+  const [customInitialLocation, setCustomInitialLocation] = useState('');
 
   // ----------------------------------------------------
   // STEP 5: Service & Operational Requirements
@@ -312,8 +296,8 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
     return null;
   }, [pickupDate, expectedDeliveryDate]);
   const [isFragile, setIsFragile] = useState(false);
-  const [isOversized, setIsOversized] = useState(true);
-  const [isSpecialHandling, setIsSpecialHandling] = useState(true);
+  const [isOversized, setIsOversized] = useState(false);
+  const [isSpecialHandling, setIsSpecialHandling] = useState(false);
   const [isSignatureRequired, setIsSignatureRequired] = useState(true);
   const [isOtherHandling, setIsOtherHandling] = useState(false);
   const [otherHandlingInstructions, setOtherHandlingInstructions] = useState('');
@@ -326,7 +310,7 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
   const [surcharges, setSurcharges] = useState<number>(shipmentType === 'Vehicle' ? 95.00 : 12.50);
   const [discount, setDiscount] = useState<number>(0.00);
   const [manualAdjustment, setManualAdjustment] = useState<number>(0.00);
-  const [internalPricingNotes, setInternalPricingNotes] = useState('Private negotiated commercial tariff rate.');
+  const [internalPricingNotes, setInternalPricingNotes] = useState('');
 
   // ----------------------------------------------------
   // STEP 7 / Creation State
@@ -390,44 +374,26 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
       setBaseRate(1450.00);
       setAdditionalCharges(150.00);
       setSurcharges(95.00);
-      if (!shipmentDescription || shipmentDescription.includes('spare parts') || shipmentDescription.includes('Skid') || shipmentDescription.includes('Container') || shipmentDescription.includes('Gearbox')) {
-        setShipmentDescription('2024 Toyota Land Cruiser');
-      }
     } else if (shipmentType === 'Pallet') {
       setBaseRate(380.00);
       setAdditionalCharges(45.00);
       setSurcharges(35.00);
-      if (!shipmentDescription || shipmentDescription.includes('Land Cruiser') || shipmentDescription.includes('spare parts')) {
-        setShipmentDescription('Industrial Machinery Spares (2 Pallet Skids)');
-      }
     } else if (shipmentType === 'Container') {
       setBaseRate(2850.00);
       setAdditionalCharges(350.00);
       setSurcharges(180.00);
-      if (!shipmentDescription || shipmentDescription.includes('Land Cruiser') || shipmentDescription.includes('spare parts')) {
-        setShipmentDescription('Automotive Sub-Assemblies (40HC FCL Container)');
-      }
     } else if (shipmentType === 'Freight') {
       setBaseRate(620.00);
       setAdditionalCharges(75.00);
       setSurcharges(55.00);
-      if (!shipmentDescription || shipmentDescription.includes('Land Cruiser') || shipmentDescription.includes('spare parts')) {
-        setShipmentDescription('Heavy Industrial Gearbox & Drivetrain Unit');
-      }
     } else if (shipmentType === 'Document') {
       setBaseRate(45.00);
       setAdditionalCharges(10.00);
       setSurcharges(5.00);
-      if (!shipmentDescription || shipmentDescription.includes('Land Cruiser') || shipmentDescription.includes('spare parts')) {
-        setShipmentDescription('Executed Commercial Vehicle Titles & Master Agreements');
-      }
     } else if (shipmentType === 'Pets') {
       setBaseRate(680.00);
       setAdditionalCharges(120.00);
       setSurcharges(85.00);
-      if (!shipmentDescription || shipmentDescription.includes('Land Cruiser') || shipmentDescription.includes('spare parts') || shipmentDescription.includes('Skid')) {
-        setShipmentDescription('Live Animal / Canine Relocation (Barnaby - Golden Retriever)');
-      }
     } else {
       if (baseRate === 1450.00 || baseRate === 2850.00 || baseRate === 380.00 || baseRate === 620.00 || baseRate === 45.00 || baseRate === 680.00) {
         setBaseRate(125.00);
@@ -544,155 +510,6 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
     setItemsReceived(prev =>
       prev.includes(item) ? prev.filter(i => i !== item) : [...prev, item]
     );
-  };
-
-  // Load Preset Test Data (All Cargo Categories)
-  const handleLoadPreset = (
-    type: 'vehicle_suv' | 'skid_pallet' | 'ocean_container' | 'heavy_freight' | 'legal_doc' | 'live_pet' | 'parts_parcel' | 'electronics'
-  ) => {
-    if (type === 'vehicle_suv') {
-      setShipmentType('Vehicle');
-      setCargoCategory('Automotive & Parts');
-      setShipmentDescription('2024 Toyota Land Cruiser');
-      setVehMake('Toyota');
-      setVehModel('Land Cruiser');
-      setVehYear('2024');
-      setVehColor('White');
-      setVehVin('');
-      setVehBodyType('SUV / Crossover');
-      setVehOperable(true);
-      setVehCondition('Pristine');
-      setVehWeightLbs('5490');
-      setVehLengthIn('195');
-      setVehWidthIn('78');
-      setVehHeightIn('75');
-      setService('Standard');
-      setIsOversized(true);
-      setIsSpecialHandling(true);
-    } else if (type === 'skid_pallet') {
-      setShipmentType('Pallet');
-      setCargoCategory('Industrial Machinery');
-      setShipmentDescription('Industrial Machine Components (2 Pallet Skids)');
-      setPalletStandard('GMA Standard 48×40 in (US Wood)');
-      setPalletCount(2);
-      setPalletWeightPerSkid(850);
-      setPalletHeightIn(54);
-      setPalletStackable(false);
-      setPalletForkliftAccess('4-Way Forklift Entry');
-      setPalletSecuringChecks([
-        'Heat-Treated (ISPM-15 Certified)',
-        'Heavy Gauge Stretch-Wrapped',
-        'Steel Banded / Strapped',
-        'Corner Edge Protectors'
-      ]);
-      setService('Standard');
-      setIsOversized(true);
-      setIsSpecialHandling(true);
-    } else if (type === 'ocean_container') {
-      setShipmentType('Container');
-      setCargoCategory('Automotive & Parts');
-      setShipmentDescription('Automotive Sub-Assemblies (40HC FCL Container)');
-      setContainerNumber('MSCU-749102-3');
-      setContainerIsoSize('40ft High-Cube Dry Van (40HC / 9ft 6in)');
-      setContainerBoltSeal('HSS-NY-984021');
-      setContainerTerminal('Port of New York / Newark Container Terminal (PNCT)');
-      setContainerChassisNumber('CHAS-8812 (Tri-axle)');
-      setContainerVgmWeight('48200');
-      setContainerTemperature('Ambient / Dry Cargo');
-      setContainerCustomsStatus('Pre-Cleared / Manifest Approved');
-      setService('Standard');
-      setIsOversized(true);
-      setIsSpecialHandling(true);
-    } else if (type === 'heavy_freight') {
-      setShipmentType('Freight');
-      setCargoCategory('Industrial Machinery');
-      setShipmentDescription('Heavy Industrial Gearbox & Transmission Unit');
-      setFreightClass('Class 70 (Machinery, auto parts)');
-      setFreightNmfcCode('NMFC 18260-Sub 2');
-      setFreightPiecesCount(1);
-      setFreightTotalWeightLbs(1850);
-      setFreightLoadingMethod('Standard Raised Commercial Loading Dock (48" Dock Height)');
-      setFreightLiftgatePickup(false);
-      setFreightLiftgateDelivery(true);
-      setFreightHazMat(false);
-      setService('Priority');
-      setIsOversized(true);
-      setIsSpecialHandling(true);
-    } else if (type === 'legal_doc') {
-      setShipmentType('Document');
-      setCargoCategory('Legal & Documents');
-      setShipmentDescription('Executed Commercial Vehicle Titles & Sales Contracts (35 Pages)');
-      setDocEnvelopeType(`${COMPANY_SHORT} Waterproof Legal Pouch (12×16 in)`);
-      setDocSealNumber(generateReference('seal'));
-      setDocDirectSignOnly(true);
-      setDocUrgentDeadline('By 10:30 AM Next Business Day (Priority Legal)');
-      setDocFilingCourtRef('CASE-2026-NY-4481');
-      setDocContentsDescription('Executed Commercial Vehicle Titles & Sales Contracts (35 Pages)');
-      setService('Priority');
-      setIsSignatureRequired(true);
-    } else if (type === 'live_pet') {
-      setShipmentType('Pets');
-      setCargoCategory('Live Animals & Pets (USDA / IPATA Regulated)');
-      setShipmentDescription('Live Animal / Canine Relocation (Barnaby - Golden Retriever)');
-      setPetName('Barnaby');
-      setPetSpecies('Canine (Dog)');
-      setPetBreed('Golden Retriever');
-      setPetAge('3 Years');
-      setPetGender('Male (Neutered)');
-      setPetWeightLbs(68);
-      setPetMicrochip('985141002849102');
-      setPetCollarTag('Barnaby • (212) 555-0199');
-      setPetCrateType('IATA LAR Certified Series 400 (Large Rigid Kennel - 36×25×27 in)');
-      setPetCrateLength(36);
-      setPetCrateWidth(25);
-      setPetCrateHeight(27);
-      setPetCrateWeightLbs(22);
-      setPetIsBrachycephalic(false);
-      setPetHealthCertNumber('CVI-NY-2026-88194');
-      setPetRabiesTag('RAB-2027-11-04 (NY Dept of Health)');
-      setPetVetClinic('Manhattan Animal Health Hospital');
-      setPetVetPhone('(212) 555-0149');
-      setPetAcclimationCert(true);
-      setPetLastFed('4 Hours Prior to Tender (Light Meal)');
-      setPetWaterProtocol('Fresh spring water refreshed at every terminal transfer waypoint');
-      setPetSpecialInstructions('Gentle handling; favorite comfort blanket inside crate. No sedation per AVMA protocol.');
-      setService('Priority');
-      setIsSpecialHandling(true);
-    } else if (type === 'parts_parcel') {
-      setShipmentType('Parcel');
-      setCargoCategory('Automotive & Parts');
-      setShipmentDescription('Generator spare parts');
-      setService('Express');
-      setPackagesList([
-        {
-          id: '1',
-          type: 'Box',
-          weightLbs: 45.0,
-          length: 72,
-          width: 24,
-          height: 18,
-          description: 'Generator spare parts'
-        }
-      ]);
-      setIsOversized(true);
-    } else {
-      setShipmentType('Parcel');
-      setCargoCategory('Electronics & Tech');
-      setShipmentDescription('Apple MacBook Pro M3 Max Workstations');
-      setService('Express');
-      setPackagesList([
-        {
-          id: '1',
-          type: 'Box',
-          weightLbs: 14.5,
-          length: 20,
-          width: 15,
-          height: 10,
-          description: 'MacBook Pro units (Qty 2)'
-        }
-      ]);
-      setIsOversized(false);
-    }
   };
 
   // Save Draft
@@ -1401,37 +1218,6 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
         </div>
 
         <div className="bar-right">
-          <div className="preset-quick-pills">
-            <span className="preset-caption">QUICK PRESETS:</span>
-            <button type="button" className="preset-pill" onClick={() => handleLoadPreset('vehicle_suv')}>
-              <Car size={13} className="preset-icon-car" />
-              <span>Vehicle</span>
-            </button>
-            <button type="button" className="preset-pill" onClick={() => handleLoadPreset('live_pet')}>
-              <PawPrint size={13} className="preset-icon-pet" />
-              <span>Live Pet</span>
-            </button>
-            <button type="button" className="preset-pill" onClick={() => handleLoadPreset('skid_pallet')}>
-              <Layers size={13} className="preset-icon-pallet" />
-              <span>Pallet Skids</span>
-            </button>
-            <button type="button" className="preset-pill" onClick={() => handleLoadPreset('ocean_container')}>
-              <Container size={13} className="preset-icon-container" />
-              <span>Container</span>
-            </button>
-            <button type="button" className="preset-pill" onClick={() => handleLoadPreset('heavy_freight')}>
-              <Truck size={13} className="preset-icon-freight" />
-              <span>Heavy Freight</span>
-            </button>
-            <button type="button" className="preset-pill" onClick={() => handleLoadPreset('legal_doc')}>
-              <FileText size={13} className="preset-icon-doc" />
-              <span>Legal Doc</span>
-            </button>
-            <button type="button" className="preset-pill" onClick={() => handleLoadPreset('parts_parcel')}>
-              <Package size={13} className="preset-icon-pkg" />
-              <span>Parcel</span>
-            </button>
-          </div>
           <button type="button" className="save-draft-btn" onClick={handleSaveDraft}>
             <Save size={14} />
             <span>Save Draft</span>
@@ -1866,21 +1652,6 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
                         <h3>03. Vehicle Cargo Specifications</h3>
                         <p>Vehicle shipping details, VIN identification, operability, and intake inspection.</p>
                       </div>
-                      <button
-                        type="button"
-                        className="preset-spec-btn"
-                        onClick={() => {
-                          setVehMake('Toyota');
-                          setVehModel('Land Cruiser');
-                          setVehYear('2024');
-                          setVehWeightLbs('5490');
-                          setVehLengthIn('195');
-                          setVehWidthIn('78');
-                          setVehHeightIn('75');
-                        }}
-                      >
-                        Use Example Specs
-                      </button>
                     </div>
                   </div>
 
@@ -2165,20 +1936,6 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
                         <h3>03. Palletized Cargo & Skid Configuration</h3>
                         <p>Configure standard pallet geometry, skid count, forklift entry, and double-stack directives.</p>
                       </div>
-                      <button
-                        type="button"
-                        className="preset-spec-btn"
-                        onClick={() => {
-                          setPalletStandard('GMA Standard 48×40 in (US Wood)');
-                          setPalletCount(2);
-                          setPalletWeightPerSkid(850);
-                          setPalletHeightIn(54);
-                          setPalletStackable(false);
-                          setPalletForkliftAccess('4-Way Forklift Entry');
-                        }}
-                      >
-                        Fill Standard LTL Skid (48×40)
-                      </button>
                     </div>
                   </div>
 
@@ -2342,20 +2099,6 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
                         <h3>03. Intermodal FCL Container Specifications</h3>
                         <p>SOLAS Verified Gross Mass (VGM), ISO 6346 unit number, ISO 17712 bolt seal, and interchange terminal.</p>
                       </div>
-                      <button
-                        type="button"
-                        className="preset-spec-btn"
-                        onClick={() => {
-                          setContainerNumber('MSCU-749102-3');
-                          setContainerIsoSize('40ft High-Cube Dry Van (40HC / 9ft 6in)');
-                          setContainerBoltSeal('HSS-NY-984021');
-                          setContainerTerminal('Port of New York / Newark Container Terminal (PNCT)');
-                          setContainerChassisNumber('CHAS-8812 (Tri-axle)');
-                          setContainerVgmWeight('48200');
-                        }}
-                      >
-                        Fill 40ft High Cube Container
-                      </button>
                     </div>
                   </div>
 
@@ -2477,21 +2220,6 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
                         <h3>03. Heavy Freight & LTL Linehaul Specifications</h3>
                         <p>National Motor Freight Classification (NMFC), freight class rating, dock access, and liftgate requirements.</p>
                       </div>
-                      <button
-                        type="button"
-                        className="preset-spec-btn"
-                        onClick={() => {
-                          setFreightClass('Class 70 (Machinery, auto parts)');
-                          setFreightNmfcCode('NMFC 18260-Sub 2');
-                          setFreightPiecesCount(1);
-                          setFreightTotalWeightLbs(1850);
-                          setFreightLoadingMethod('Standard Raised Commercial Loading Dock (48" Dock Height)');
-                          setFreightLiftgatePickup(false);
-                          setFreightLiftgateDelivery(true);
-                        }}
-                      >
-                        Fill Machinery Freight (Class 70)
-                      </button>
                     </div>
                   </div>
 
@@ -2664,20 +2392,6 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
                         <h3>03. Secure Document & Courier Pouch Deck</h3>
                         <p>Chain-of-custody tracking, tamper-evident security seal, direct consignee signature mandate, and urgent delivery window.</p>
                       </div>
-                      <button
-                        type="button"
-                        className="preset-spec-btn"
-                        onClick={() => {
-                          setDocEnvelopeType(`${COMPANY_SHORT} Waterproof Legal Pouch (12×16 in)`);
-                          setDocSealNumber(generateReference('seal'));
-                          setDocDirectSignOnly(true);
-                          setDocUrgentDeadline('By 10:30 AM Next Business Day (Priority Legal)');
-                          setDocFilingCourtRef('CASE-2026-NY-4481');
-                          setDocContentsDescription('Executed Commercial Vehicle Titles & Sales Contracts (35 Pages)');
-                        }}
-                      >
-                        Fill Legal Document Pouch
-                      </button>
                     </div>
                   </div>
 
@@ -2779,68 +2493,6 @@ export const CreateShipmentView: React.FC<CreateShipmentViewProps> = ({
                       <div>
                         <h3>03. Live Animal & Pet Transport Deck (IATA LAR / USDA Regulated)</h3>
                         <p>Individual animal identity, 15-digit RFID microchip verification, certified CR-82 travel crate, USDA health certificates, and in-transit welfare protocols.</p>
-                      </div>
-                      <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                        <button
-                          type="button"
-                          className="preset-spec-btn"
-                          onClick={() => {
-                            setPetName('Barnaby');
-                            setPetSpecies('Canine (Dog)');
-                            setPetBreed('Golden Retriever');
-                            setPetAge('3 Years');
-                            setPetGender('Male (Neutered)');
-                            setPetWeightLbs(68);
-                            setPetMicrochip('985141002849102');
-                            setPetCollarTag('Barnaby • (212) 555-0199');
-                            setPetCrateType('IATA LAR Certified Series 400 (Large Rigid Kennel - 36×25×27 in)');
-                            setPetCrateLength(36);
-                            setPetCrateWidth(25);
-                            setPetCrateHeight(27);
-                            setPetCrateWeightLbs(22);
-                            setPetIsBrachycephalic(false);
-                            setPetHealthCertNumber('CVI-NY-2026-88194');
-                            setPetRabiesTag('RAB-2027-11-04 (NY Dept of Health)');
-                            setPetVetClinic('Manhattan Animal Health Hospital');
-                            setPetVetPhone('(212) 555-0149');
-                            setPetAcclimationCert(true);
-                            setPetLastFed('4 Hours Prior to Tender (Light Meal)');
-                            setPetWaterProtocol('Fresh spring water refreshed at every terminal transfer waypoint');
-                            setPetSpecialInstructions('Gentle handling; favorite comfort blanket inside crate. No sedation per AVMA protocol.');
-                          }}
-                        >
-                          <PawPrint size={13} style={{ marginRight: '4px' }} /> Canine: Golden Retriever
-                        </button>
-                        <button
-                          type="button"
-                          className="preset-spec-btn"
-                          onClick={() => {
-                            setPetName('Cleo');
-                            setPetSpecies('Feline (Cat)');
-                            setPetBreed('Siamese');
-                            setPetAge('2 Years');
-                            setPetGender('Female (Spayed)');
-                            setPetWeightLbs(9.5);
-                            setPetMicrochip('985141009941824');
-                            setPetCollarTag('Cleo • (415) 555-0182');
-                            setPetCrateType('IATA LAR Certified Series 100 (Small Rigid Kennel - 21×16×15 in)');
-                            setPetCrateLength(21);
-                            setPetCrateWidth(16);
-                            setPetCrateHeight(15);
-                            setPetCrateWeightLbs(8);
-                            setPetIsBrachycephalic(false);
-                            setPetHealthCertNumber('CVI-CA-2026-33901');
-                            setPetRabiesTag('RAB-2026-08-19 (SF Health)');
-                            setPetVetClinic('Mission Pet Emergency Clinic');
-                            setPetVetPhone('(415) 555-0199');
-                            setPetAcclimationCert(true);
-                            setPetLastFed('3 Hours Prior to Tender');
-                            setPetWaterProtocol('Clip-on dish with pre-frozen ice block');
-                            setPetSpecialInstructions('Calm feline. Cover kennel with breathable dark cloth during ramp transfer to reduce visual stimulus.');
-                          }}
-                        >
-                          <Heart size={13} style={{ marginRight: '4px' }} /> Feline: Siamese Cat
-                        </button>
                       </div>
                     </div>
                   </div>

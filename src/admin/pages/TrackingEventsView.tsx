@@ -164,7 +164,7 @@ export const TrackingEventsView: React.FC<TrackingEventsViewProps> = ({ onSelect
   const [formCustomLocation, setFormCustomLocation] = useState<string>('');
   const [formFacility, setFormFacility] = useState<string>(NETWORK_LOCATIONS[0].facility);
   const [formCustomerMessage, setFormCustomerMessage] = useState<string>(MESSAGE_TEMPLATES.IN_TRANSIT);
-  const [formInternalNote, setFormInternalNote] = useState<string>('Shipment arrived after scheduled departure. Processing for next available movement.');
+  const [formInternalNote, setFormInternalNote] = useState<string>('');
   const [formDelayReason, setFormDelayReason] = useState<string>('Weather-related transportation delay');
   const [formEventDate, setFormEventDate] = useState<string>(getTodayDateStr());
   const [formEventTime, setFormEventTime] = useState<string>(getCurrentTimeStr());
@@ -172,7 +172,7 @@ export const TrackingEventsView: React.FC<TrackingEventsViewProps> = ({ onSelect
 
   // Form State: Correct / Edit Event (Fully Editable Date & Time!)
   const [correctedLocation, setCorrectedLocation] = useState<string>('');
-  const [correctionReason, setCorrectionReason] = useState<string>('Location was incorrectly recorded during barcode scan.');
+  const [correctionReason, setCorrectionReason] = useState<string>('');
   const [correctedCustomerMessage, setCorrectedCustomerMessage] = useState<string>('');
   const [correctedEventDate, setCorrectedEventDate] = useState<string>('');
   const [correctedEventTime, setCorrectedEventTime] = useState<string>('');

@@ -220,6 +220,7 @@ Only open items are listed. Numbers are kept stable because code and docs refer 
 ## Change log
 | Date | Task | Note |
 |---|---|---|
+| 2026-12-20 | **cPanel hosting (GreenGeeks)** | Added the `app.cjs` startup file and a `postinstall` guard for cPanel's `nodevenv`; DEPLOYMENT.md §3a. Build passes, `npm test` 67/67, production-mode run of `app.cjs` serves health, home, `/admin/` and login. |
 | 2026-12-18 | Pre-launch clean-up | Removed sample reviews, the admin "Quick presets"/example buttons and pre-filled sample values in the admin forms, the sample quote row style and old launch documents. |
 | 2026-12-18 | Rebrand | Name, logo, domain, email, ID prefixes and database file set to Prime Freight Connect; live chat key replaced. |
 | 2026-12-13 | R.1–R.5 Customer reviews | Reviews page, form, API, `reviews` table and admin Reviews view. |
